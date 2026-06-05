@@ -1,0 +1,1633 @@
+[
+  {
+    "majorSectionName": "PROMOTION ET COMMUNICATION",
+    "subSections": [
+      {
+        "subSectionName": "Le site internet",
+        "items": [
+          {
+            "id": "1",
+            "title": "Le site possède un site internet dédié.",
+            "type": "binary_strict",
+            "coef": 9,
+            "help": "Pas de Non concerné possible. Si présence d'un site internet propre à l'établissement et d'un site internet partagé, le site internet audité est le site internet de l'établissement. En l'absence d'un site internet propre à l'établissement, le site internet du partenaire ou celui de l'office de tourisme est audité. Pour les visites d'entreprise une rubrique sur le site internet de l'entreprise suffit. Contrôle à distance. Coef 9. Famille Information Communication"
+          },
+          {
+            "id": "2",
+            "title": "Une réservation par voie numérique ou une demande de réservation par le biais d'un formulaire de contact en ligne est possible.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet ou en l'absence de réservation nécessaire pour visiter le lieu. Réservation par le site internet ou par celui des partenaires acceptée, ou place de marché territoriale. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "3",
+            "title": "Le site internet est bien référencé.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet. Le référencement est efficace: le nom de l'établissement apparaît sur les 2 premières pages du moteur de recherche avec les mots clés nom de la structure et ville. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "4",
+            "title": "La présentation du site internet est soignée, attractive et ergonomique.",
+            "type": "qualitative_nc",
+            "coef": 9,
+            "help": "Non concerné possible en l'absence de site internet. Le site internet donne envie de fréquenter l'établissement. Evaluation de la qualité des photos, bon affichage des pages, absence de faute d'orthographe, absence de lien qui n'aboutit pas, navigation aisée et accès rapide aux informations principales, etc. Le site internet est consultable sur smartphone et/ou tablette. Contrôle à distance. 3 éléments validés = Très sastisfaisant/2 éléments validés = Satisfaisant/1 élément validé = Insatisfaisant/Aucun élément validé = Très insatisfaisant. Coef 9. Famille Information Communication"
+          },
+          {
+            "id": "5",
+            "title": "Les informations du site internet sont complètes et actualisées.",
+            "type": "binary_nc",
+            "coef": 9,
+            "help": "Non concerné possible en l'absence de site internet. Parmi les services annexes: a minima aire de pique-nique et restauration, Tolérance sur les autres services annexes. Si le site est labellisé Tourisme & Handicap, la mention est présente. Si absence de parking privé, le site internet mentionne une solution de stationnement public à proximité. Contrôle à distance. Coef 9. Famille Information Communication"
+          },
+          {
+            "id": "6",
+            "title": "Les restrictions d'accès sont spécifiées et les conditions de visite sont précisées si nécessaire.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet ou de restriction d'accès ou de condition particulière de visite. Exemple: restrictions pour les animaux, température de l'eau ou des souterrains, couleur des drapeaux de baignade, etc. Le site internet précise si une tenue est recommandée pour la visite. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "7",
+            "title": "Les informations relatives aux modalités de réservation et d'annulation sont facilement accessibles.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet ou en l'absence de réservation en ligne. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "8",
+            "title": "Le site internet est traduit dans une langue étrangère au moins.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet. La langue étrangère correspond au bassin touristique émetteur. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "9",
+            "title": "BONUS - Le site internet est traduit dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "coef": 3,
+            "help": "Bonus - Noter Non concerné si réponse négative. Traduction partielle tolérée avec a minima présentation de l'offre. La langue étrangère correspond au bassin touristique émetteur. Contrôle visuel. Coef 3. Famille Information Communication."
+          },
+          {
+            "id": "10",
+            "title": "RENOUVELLEMENT: Le logo Destination d'Excellence est présent sur le site internet.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet et/ou si audit d'adhésion. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "11",
+            "title": "RENOUVELLEMENT: La démarche Destination d'Excellence est explicitée sur le site internet.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de site internet et/ou si audit d'adhésion. Contrôle à distance. Coef 3. Famille Information Communication"
+          }
+        ]
+      },
+      {
+        "subSectionName": "Présence numérique: visibilité et référencement",
+        "items": [
+          {
+            "id": "12",
+            "title": "La page dédiée au lieu de visite sur le réseau social choisi par le professionnel est animée et actualisée.",
+            "type": "binary_strict",
+            "coef": 9,
+            "help": "Pas de Non concerné possible. A minima une publication mensuelle. Contrôle à distance. Coef 9. Famille Information Communication"
+          },
+          {
+            "id": "13",
+            "title": "RENOUVELLEMENT: Le label Destination d'Excellence est valorisé sur le réseau social.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence de réseau social et/ou audit d'adhésion. A minima une publication annuelle. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "14",
+            "title": "Les informations relatives au lieu de visite sont disponibles sur au moins un moteur de recherche et sont complètes et actualisées.",
+            "type": "binary_strict",
+            "coef": 9,
+            "help": "Pas de Non concerné possible. Exemple: Google, pages jaunes partie gratuite, etc. L'outil de référencement gratuit est au choix du professionnel. A distinguer du site internet du lieu de visite. Contrôle à distance. Coef 9. Famille Information Communication"
+          }
+        ]
+      },
+      {
+        "subSectionName": "L'outil de communication",
+        "items": [
+          {
+            "id": "15",
+            "title": "L'outil de communication est complet, attractif et actualisé.",
+            "type": "qualitative_nc",
+            "coef": 9,
+            "help": "Non concerné possible si absence d'outil de communication, Le site internet ne permet pas de valider ce critère. Tolérance sur les tarifs si présence des tarifs sur le site web. Si l'établissement est labellisé Tourisme & Handicap, Monument historique, la mention est présente. Contrôle à distance. Toutes les informations sont présentes = Très sastisfaisant/Une information n'est pas présente = Satisfaisant/Deux informations ne sont pas présentes = Insatisfaisant/Trois informations ne sont pas présentes = Très insatisfaisant. Coef 9. Famille Information Communication"
+          },
+          {
+            "id": "16",
+            "title": "L'outil de communication est traduit dans une langue étrangère au moins.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en l'absence d'outil de communication. La langue étrangère correspond au bassin touristique émetteur. Contrôle documentaire. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "17",
+            "title": "BONUS - L'outil de communication est traduit dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "coef": 3,
+            "help": "Bonus - Noter Non concerné si réponse négative. A minima la présentation de l'offre. La langue étrangère correspond au bassin touristique émetteur. Contrôle visuel. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "18",
+            "title": "Il existe une charte graphique appliquée à tous les supports de communication du site de visite.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. La charte graphique est un guide (note, note interne, article online) comprenant les recommandations d'utilisation et les caractéristiques des différents éléments graphiques (logos, couleurs, polices, symboles, calques, etc.) qui peuvent être utilisés sur les différents supports de communication du site de visite. Contrôle à distance. Coef 3. Famille Information Communication"
+          },
+          {
+            "id": "19",
+            "title": "RENOUVELLEMENT: En cas de renouvellement, le logo Destination d'Excellence est présent sur un outil de communication.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en cas d'absence d'outil de communication et/ou audit d'adhésion. Non concerné en cas d'adhésion. Contrôle documentaire. Coef 3. Famille Information Communication"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LA DEMANDE D'INFORMATIONS - LA RÉSERVATION TÉLÉPHONIQUE",
+    "subSections": [
+      {
+        "subSectionName": "La demande d'informations écrite",
+        "items": [
+          {
+            "id": "20",
+            "title": "Lors d'une demande d'informations, la réponse est personnalisée et correspond à la demande.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. Contrôle documentaire. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "21",
+            "title": "Lors d'une demande d'informations en langue étrangère, la réponse est personnalisée et correspond à la demande.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. L'auditeur fait une demande d'information par mail en langue étrangère. Contrôle documentaire. Coef 3. Famille Savoir-Faire Savoir-Etre."
+          },
+          {
+            "id": "22",
+            "title": "Pendant les périodes d'ouverture du lieu de visite, lors d'une demande d'informations, la réponse écrite par mail est envoyée sous 24h.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. Contrôle documentaire. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          }
+        ]
+      },
+      {
+        "subSectionName": "La prise de ligne",
+        "items": [
+          {
+            "id": "23",
+            "title": "L'appel doit aboutir avant la 5ème sonnerie.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. Soit par un interlocuteur, soit par un pré-décroché, soit par un répondeur. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "24",
+            "title": "Si la conversation est mise en attente, celle-ci n'excède pas une minute.",
+            "type": "binary_nc",
+            "coef": 1,
+            "help": "Non concerné possible si pas de mise en attente ou si absence de réponse. Contrôle à distance. Coef 1. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "25",
+            "title": "L'interlocuteur se présente et indique le nom de la structure.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. «Nom de la structure, bonjour». Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          }
+        ]
+      },
+      {
+        "subSectionName": "Le traitement de la demande / la réservation",
+        "items": [
+          {
+            "id": "26",
+            "title": "Les informations communiquées sont précises et répondent à la demande.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. Questions à poser: les horaires de visite, la présence d'un restaurant, l'existence d'un parking, etc. Dans le cas où l'auditeur ne parvient pas à joindre le lieu de visite, le critère est invalidé. Si l'interlocuteur n'est pas en mesure de répondre, il propose un rappel. Le critère est invalidé si absence de rappel. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "27",
+            "title": "Les éléments essentiels de la visite sont bien précisés avec le client.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en cas d'absence de réservation. Au minimum: nom, nombre de personnes, tarif, durée de la visite. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "28",
+            "title": "L'interlocuteur est courtois, employant les formules de politesse adaptées. Le cas échéant, la mise en attente et la reprise de ligne s'accompagnent des formules d'usage.",
+            "type": "binary_strict",
+            "coef": 9,
+            "help": "Pas de Non concerné possible. Utilisation des civilités. L'interlocuteur annonce le nom du lieu de visite. Un mot d'excuse ou de remerciement est prononcé à la reprise de la ligne. Contrôle à distance. Coef 9. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "29",
+            "title": "L'interlocuteur questionne spontanément le client pour cerner ses attentes.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. L'auditeur formule une demande générale qui doit susciter des questions du professionnel pour préciser les attentes (nombre de personnes, âge, etc.). Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "30",
+            "title": "Les réponses apportées par le professionnel sont adaptées.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. Les réponses sont complètes et claires. Le professionnel valorise le site de visite. En cas d'incapacité à répondre immédiatement, le professionnel prend le numéro de téléphone de l'appelant et rappelle avec l'information manquante. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "31",
+            "title": "La reformulation orale doit comporter les éléments essentiels de la réservation.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible en cas d'absence de réservation. Eléments à reformuler: nom, nombre de personnes, date et heure, lieu et accès au site de visite, tarif. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "32",
+            "title": "L'interlocuteur propose spontanément une confirmation complète par mail.",
+            "type": "binary_nc",
+            "coef": 3,
+            "help": "Non concerné possible si pas de réservation nécessaire. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "33",
+            "title": "L'accueil téléphonique est assuré en au moins une langue étrangère.",
+            "type": "binary_strict",
+            "coef": 3,
+            "help": "Pas de Non concerné possible. L'auditeur effectue une demande de renseignement par téléphone dans une langue étrangère de son choix. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "34",
+            "title": "BONUS: L'accueil téléphonique est assuré en au moins une deuxième langue étrangère.",
+            "type": "bonus",
+            "coef": 3,
+            "help": "Bonus - Noter Non concerné si réponse négative. L'auditeur effectue une demande de renseignement par téléphone dans une deuxième langue étrangère de son choix. Contrôle à distance. Coef 3. Famille Savoir-Faire Savoir-Etre"
+          }
+        ]
+      },
+      {
+        "subSectionName": "Le répondeur",
+        "items": [
+          {
+            "id": "35",
+            "title": "En cas d'absence, un répondeur assure l'accueil téléphonique. Le ton du message est courtois, employant les formules de politesse adaptées.",
+            "type": "binary_strict",
+            "coef": 1,
+            "help": "Pas de Non concerné possible. L'auditeur appelle en dehors des horaires d'ouverture. Le critère est invalidé en l'absence de répondeur. En cas de renvoi vers un numéro de portable, le critère est validé. Contrôle à distance. Coef 1. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "36",
+            "title": "Le message du répondeur annonce le nom du site et informe des horaires d'ouverture.",
+            "type": "binary_nc",
+            "coef": 1,
+            "help": "Non concerné possible si absence de répondeur. Si renvoi sur un portable et message sur portable, l'auditeur vérifie le répondeur sur cette ligne également. Contrôle à distance. Coef 1. Famille Savoir-Faire Savoir-Etre"
+          },
+          {
+            "id": "37",
+            "title": "Le message du répondeur téléphonique mentionne les horaires d'ouverture en au moins une langue étrangère.",
+            "type": "binary_nc",
+            "coef": 1,
+            "help": "Non concerné possible si absence de répondeur. Si renvoi sur un portable et message sur portable, l'auditeur vérifie le répondeur sur cette ligne également. Contrôle à distance. Coef 1. Famille Savoir-Faire Savoir-Etre"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "L'ACHEMINEMENT SUR LE LIEU - LES EXTÉRIEURS - LA SIGNALÉTIQUE",
+    "subSections": [
+      {
+        "subSectionName": "L'accès, les abords et la signalétique du site",
+        "items": [
+          {
+            "id": "38",
+            "title": "Si autorisée, une signalétique d'accès au lieu de visite est visible, lisible et uniforme.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si non autorisée et si pas de fléchage organisé par la commune. Coef 1."
+          },
+          {
+            "id": "39",
+            "title": "Les abords privatifs du lieu de visite sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Prendre en compte la ou les façades et les abords de l'entrée. Coef 3."
+          },
+          {
+            "id": "40",
+            "title": "L'entrée du lieu de visite est clairement identifiable, les enseignes et la signalétique privée sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "41",
+            "title": "Les extérieurs et les abords sont mis en valeur par un fleurissement, un élément décoratif ou un éclairage.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si bâtiment classé. Coef 1."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Le parking et les extérieurs privatifs (si existants)",
+        "items": [
+          {
+            "id": "42",
+            "title": "La structure dispose d'une solution de stationnement ou informe sur les solutions de stationnement public.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Pas d'exigence sur le nombre minimum de places. Coef 3."
+          },
+          {
+            "id": "43",
+            "title": "Si présence d'extérieurs privatifs, l'ensemble est bien éclairé.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si absence d'extérieurs privatifs. Coef 3."
+          },
+          {
+            "id": "44",
+            "title": "La structure dispose au moins d'une solution de stationnement pour les moyens de locomotion alternatifs à la voiture.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si implantation en centre ville. Coef 1."
+          },
+          {
+            "id": "45",
+            "title": "Les extérieurs privatifs de la structure sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si absence d'extérieurs privatifs. Coef 3."
+          },
+          {
+            "id": "46",
+            "title": "Les extérieurs privatifs et l'entrée sont dotés de poubelles et de cendriers. Ils sont vidés régulièrement.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Si absence d'extérieurs privatifs, présence a minima d'un cendrier à proximité de l'entrée. Coef 1."
+          },
+          {
+            "id": "47",
+            "title": "Si existante, les revêtements et le mobilier de terrasse sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de terrasse. Coef 3."
+          },
+          {
+            "id": "48",
+            "title": "Si existante, la terrasse est aménagée de manière confortable et harmonieuse.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si pas de terrasse. Coef 1."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Les affichages extérieurs",
+        "items": [
+          {
+            "id": "49",
+            "title": "RENOUVELLEMENT: En cas de renouvellement, la plaque Destination d'Excellence est apposée à l'entrée de la structure.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en cas d'audit d'adhésion et/ou si interdiction réglementaire. Coef 3."
+          },
+          {
+            "id": "50",
+            "title": "Un panneau d'information ou dispositif d'affichages est visible depuis l'extérieur.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. A minima, il est affiché les prix, les horaires et l'accessibilité. Coef 3."
+          },
+          {
+            "id": "51",
+            "title": "Les affichages extérieurs sont soignés et à jour.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'affichage. Coef 3."
+          },
+          {
+            "id": "52",
+            "title": "Le support extérieur est propre et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'affichage. Coef 3."
+          },
+          {
+            "id": "53",
+            "title": "Le panneau d'information mentionne toutes les informations pratiques sur les prestations offertes et les conditions d'accès.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de panneau d'information. Coef 3."
+          },
+          {
+            "id": "54",
+            "title": "Le panneau d'information précise les possibilités de visites en langues étrangères.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de visite en langue étrangère. Coef 1."
+          },
+          {
+            "id": "55",
+            "title": "Les affichages extérieurs sont traduits en au moins une langue étrangère.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'affichage. Coef 3."
+          },
+          {
+            "id": "56",
+            "title": "BONUS - Les affichages extérieurs sont traduits en une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "L'ESPACE D'ACCUEIL ET LA BILLETTERIE",
+    "subSections": [
+      {
+        "subSectionName": "Entrée du site (billetterie, kiosque ou espace d'accueil)",
+        "items": [
+          {
+            "id": "57",
+            "title": "Une signalétique existe, elle est propre et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "58",
+            "title": "A l'entrée du site, les informations essentielles sont portées à la connaissance du client.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Horaires, tarifs, moyens de paiement. Coef 9."
+          },
+          {
+            "id": "59",
+            "title": "BONUS - Les affichages sont traduits dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "60",
+            "title": "Les tarifs sont clairement affichés et le site propose des tarifs pour les différents segments de visiteurs.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "61",
+            "title": "Des tarifs différenciés, voire gratuits, sont proposés pour favoriser l'accès des publics spécifiques.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "62",
+            "title": "Le site propose une offre adaptée à la saisonnalité.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si le site ne connaît pas de saisonnalité. Coef 1."
+          },
+          {
+            "id": "63",
+            "title": "Les restrictions de visite sont annoncées à l'entrée du site.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'espace fermé à la visite ou d'animation. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Billetterie, kiosque",
+        "items": [
+          {
+            "id": "64",
+            "title": "La billetterie valorise les activités proposées.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Affichage des prestations, photos attractives. Coef 9."
+          },
+          {
+            "id": "65",
+            "title": "Des documents d'aide à la visite/activité sont disponibles: plan du site, horaires des visites, spectacle, etc.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si le site n'est pas un parc à thème. Coef 9."
+          },
+          {
+            "id": "66",
+            "title": "BONUS - Des points de billetterie supplémentaires sont ouverts en cas d'affluence.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          },
+          {
+            "id": "67",
+            "title": "BONUS - Des distributeurs automatiques de billets sont disponibles.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          },
+          {
+            "id": "68",
+            "title": "BONUS - Des douchettes favorisant le passage de billets coupe file sont utilisées.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          },
+          {
+            "id": "69",
+            "title": "BONUS - Le site propose des cartes d'abonnement.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          },
+          {
+            "id": "70",
+            "title": "BONUS - Le site propose un système cash less.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "L'espace d'accueil",
+        "items": [
+          {
+            "id": "71",
+            "title": "Le site dispose d'un espace d'accueil.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "72",
+            "title": "L'espace d'accueil est propre et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'un espace d'accueil. Coef 3."
+          },
+          {
+            "id": "73",
+            "title": "L'espace d'accueil dispose de sièges.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'un espace d'accueil ou configuration impossible. Coef 1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "L'ACCUEIL DU CLIENT - LA PRISE EN CHARGE - LE DÉPART",
+    "subSections": [
+      {
+        "subSectionName": "La prise en charge du client à l'arrivée",
+        "items": [
+          {
+            "id": "74",
+            "title": "Le personnel est facilement identifiable.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Le critère est validé si présence d'un badge, uniforme, etc. Coef 1."
+          },
+          {
+            "id": "75",
+            "title": "L'accueil est assuré en permanence pendant les horaires d'ouverture du site.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. En cas d'absence momentanée, un affichage est prévu. Coef 3."
+          },
+          {
+            "id": "76",
+            "title": "Le client identifie rapidement les langues parlées par le personnel.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Par affichage ou sur le badge. Coef 1."
+          },
+          {
+            "id": "77",
+            "title": "La tenue corporelle et vestimentaire du personnel est propre et soignée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "78",
+            "title": "Le visiteur est spontanément salué à son arrivée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "79",
+            "title": "L'accueil est cordial à l'arrivée du visiteur.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Comportement souriant, ton aimable. Coef 9."
+          },
+          {
+            "id": "80",
+            "title": "La prise en charge du client est efficace. Elle donne priorité à l'accueil des clients.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Délivrance d'un ticket obligatoire ou comptage manuel. Coef 3."
+          },
+          {
+            "id": "81",
+            "title": "La prise en charge est adaptée aux clientèles spécifiques.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si non observé. Réactivité clientèle familiale, PMR, etc. Coef 3."
+          },
+          {
+            "id": "82",
+            "title": "Si existants, les temps d'attente et les files d'attente sont gérés de manière efficace.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'attente. Visiteur informé, prévente, etc. Coef 1."
+          },
+          {
+            "id": "83",
+            "title": "Le personnel introduit oralement le contenu de la visite et/ou remet un guide de visite.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de visite guidée et/ou de nécessité de guide de visite. Coef 3."
+          },
+          {
+            "id": "84",
+            "title": "L'accueil et le paiement de la visite peuvent être assurés en au moins une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "85",
+            "title": "BONUS - L'accueil et le paiement de la visite peuvent être assurés en une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "86",
+            "title": "Le visiteur est remercié et salué au moment de son départ de l'espace d'accueil.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          }
+        ]
+      },
+      {
+        "subSectionName": "La prise en charge du visiteur durant sa visite",
+        "items": [
+          {
+            "id": "87",
+            "title": "Sur demande, le personnel est en mesure d'orienter efficacement le visiteur.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "88",
+            "title": "Durant la visite, il est possible de poser des questions sur la thématique du lieu à un animateur ou chargé d'accueil.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. A évaluer en visite libre. Coef 1."
+          },
+          {
+            "id": "89",
+            "title": "Les temps d'attente pour accéder aux différentes activités sont annoncés et/ou affichés.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'attente. Coef 3."
+          },
+          {
+            "id": "90",
+            "title": "Durant la visite, le visiteur se sent en sécurité.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Le site signale en sécurité passive ou active les risques. Coef 3."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LA VISITE",
+    "subSections": [
+      {
+        "subSectionName": "L'aspect général des espaces de visite",
+        "items": [
+          {
+            "id": "91",
+            "title": "Les revêtements muraux, les sols et les plafonds des espaces bâtis visités ou des salles d'exposition sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de salle d'exposition intérieure. Coef 3."
+          },
+          {
+            "id": "92",
+            "title": "Les salles d'exposition sont correctement chauffées, climatisées.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de salle d'exposition intérieure. Coef 3."
+          },
+          {
+            "id": "93",
+            "title": "Les jardins et/ou extérieurs privatifs visités sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de jardins ou d'extérieurs privatifs. Coef 3."
+          },
+          {
+            "id": "94",
+            "title": "L'aménagement des lieux facilite la déambulation des visiteurs.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Bon balisage, absence d'obstacle. Coef 3."
+          },
+          {
+            "id": "95",
+            "title": "En cas de visite libre, un itinéraire est suggéré et organisé.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "96",
+            "title": "Si nécessaire, la signalétique des espaces de visite est soignée, claire et visible ou un plan de visite est mis à disposition.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si pas nécessaire. Coef 1."
+          },
+          {
+            "id": "97",
+            "title": "Présence de sièges sur le parcours de visite.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si impossible pour des raisons de sécurité. Coef 1."
+          },
+          {
+            "id": "98",
+            "title": "L'éclairage du parcours de visite est en bon état de fonctionnement et adapté.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de visite nocturne. Coef 1."
+          },
+          {
+            "id": "99",
+            "title": "Les consignes à respecter sont portées à la connaissance du public.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. En cas de non respect, le personnel intervient. Coef 1."
+          },
+          {
+            "id": "100",
+            "title": "Délimitation et interdiction de visite des zones en travaux ou en cours d'entretien.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de travaux. Coef 3."
+          },
+          {
+            "id": "101",
+            "title": "Indication rigoureuse et sécurisation des zones dangereuses ou glissantes.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de zone dangereuse. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "La muséographie",
+        "items": [
+          {
+            "id": "102",
+            "title": "La présentation des collections est valorisante.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. L'auditeur contrôle l'éclairage, l'accrochage, la visibilité, les supports. Coef 3."
+          },
+          {
+            "id": "103",
+            "title": "Les collections sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "104",
+            "title": "Les collections sont entretenues.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "105",
+            "title": "Les supports de présentation sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "106",
+            "title": "Le parcours présente une cohérence d'ensemble.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Cohérence du fil conducteur thématique. Coef 9."
+          },
+          {
+            "id": "107",
+            "title": "Les collections et les supports de médiation permettent une bonne compréhension de la thématique du site.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Les outils de médiation",
+        "items": [
+          {
+            "id": "108",
+            "title": "Le site propose au moins un type d'outil de médiation gratuit grand public.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Audioguide, document d'aide, support multimédia, etc. Coef 3."
+          },
+          {
+            "id": "109",
+            "title": "Le site propose au moins une animation ouverte au grand public.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Expositions, stages, concerts, etc. Coef 1."
+          },
+          {
+            "id": "110",
+            "title": "L'établissement dispose d'au moins un support d'aide à la visite traduit dans une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "111",
+            "title": "BONUS - L'établissement dispose d'au moins un support d'aide à la visite traduit dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "112",
+            "title": "Le site propose un outil de médiation adapté aux publics spécifiques.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Enfants, experts, personnes en situation de handicap. Coef 1."
+          },
+          {
+            "id": "113",
+            "title": "Les supports de médiation sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de supports. Coef 3."
+          },
+          {
+            "id": "114",
+            "title": "Les supports de médiation sont lisibles.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de supports. Coef 1."
+          },
+          {
+            "id": "115",
+            "title": "Les supports de médiation sont soignés et attractifs.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de supports. Coef 1."
+          },
+          {
+            "id": "116",
+            "title": "BONUS - La visite favorise l'interactivité.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Bornes interactives, manipulations. Coef 1."
+          },
+          {
+            "id": "117",
+            "title": "BONUS - La visite favorise une approche sensorielle.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Ambiances sonores, olfactives, éléments à toucher. Coef 1."
+          },
+          {
+            "id": "118",
+            "title": "Si existants, les supports interactifs/multimédia fonctionnent bien et sont faciles d'utilisation.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de supports interactifs. Coef 1."
+          },
+          {
+            "id": "119",
+            "title": "La visite permet une compréhension d'un aspect du patrimoine culturel et/ou naturel du territoire.",
+            "type": "qualitative_nc",
+            "help": "Non concerné possible si non pertinent par rapport à la thématique. Coef 1."
+          },
+          {
+            "id": "120",
+            "title": "Le visiteur est sensibilisé à la préservation du site.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "121",
+            "title": "L'exposition permanente est actualisée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Pas d'informations dépassées. Coef 3."
+          },
+          {
+            "id": "122",
+            "title": "BONUS - Le site dispose d'une application numérique ou d'un site mobile offrant un complément de visite.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "123",
+            "title": "BONUS - Le site a mis en place un accès gratuit au Wifi.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "124",
+            "title": "BONUS - Le site dispose de bornes e-beacon pour l'envoi de Push.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "La visite guidée",
+        "items": [
+          {
+            "id": "125",
+            "title": "Des visites guidées de groupe et individuelles sont possibles.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "126",
+            "title": "Les visites guidées sont bien organisées.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Formulaire de réservation complet. Coef 1."
+          },
+          {
+            "id": "127",
+            "title": "Il est possible d'organiser, sur demande, une visite en une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "128",
+            "title": "BONUS - Il est possible d'organiser, sur demande, une visite en une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          },
+          {
+            "id": "129",
+            "title": "L'organisation des visites guidées est adaptée à la fréquentation.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Groupes distincts des individuels. Coef 1."
+          },
+          {
+            "id": "130",
+            "title": "Le positionnement du guide ou sa tenue vestimentaire permet une identification aisée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Badge ou uniforme. Coef 3."
+          },
+          {
+            "id": "131",
+            "title": "Le guide est ponctuel.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "132",
+            "title": "Le guide se présente, annonce le déroulement et la durée de la visite.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "133",
+            "title": "La durée de la visite est conforme aux informations communiquées.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "134",
+            "title": "Le guide est aimable et souriant tout au long de la visite.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "135",
+            "title": "Le guide fait preuve de pédagogie et adapte son discours au public présent.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Simplification du discours si enfants. Coef 9."
+          },
+          {
+            "id": "136",
+            "title": "Le guide est en mesure de répondre aux questions posées.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "137",
+            "title": "Si démonstration, le guide ou l'exécutant explique les gestes techniques, présente le produit et ses spécificités.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de démonstration. Coef 1."
+          },
+          {
+            "id": "138",
+            "title": "Le guide sait maintenir l'attention des visiteurs.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Ton non machinal, discours dynamique. Coef 3."
+          },
+          {
+            "id": "139",
+            "title": "Le guide favorise les échanges avec les visiteurs et/ou prévoit un temps d'échange.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "140",
+            "title": "Le guide s'assure de la bonne compréhension des visiteurs tout au long de la visite.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "141",
+            "title": "Le guide veille au confort du visiteur. Il anticipe les besoins spécifiques.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. S'éloigne du bruit, cherche l'ombre, etc. Coef 1."
+          },
+          {
+            "id": "142",
+            "title": "Le guide remercie et salue les visiteurs en fin de visite.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "143",
+            "title": "Le suivi de la satisfaction du client est effectué en fin de visite guidée ou au moins une fois lors de la prestation.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LES SERVICES COMPLÉMENTAIRES",
+    "subSections": [
+      {
+        "subSectionName": "Les services complémentaires",
+        "items": [
+          {
+            "id": "144",
+            "title": "Une connexion WIFI gratuite est disponible dans l'établissement.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "145",
+            "title": "Au moins 3 services complémentaires sont à disposition du client.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Exemples: vestiaire, fontaine à eau, aire de pique-nique, location salles, etc. Coef 3."
+          },
+          {
+            "id": "146",
+            "title": "Les services ou équipements complémentaires sont gérés de façon efficace.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de services complémentaires. Coef 3."
+          },
+          {
+            "id": "147",
+            "title": "Les horaires d'ouverture des services complémentaires sont en cohérence avec ceux du site.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de services. Coef 1."
+          },
+          {
+            "id": "148",
+            "title": "Il existe une boutique ou un espace de vente.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "149",
+            "title": "Une offre de restauration est disponible.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. La restauration d'appoint est acceptée. Coef 3."
+          },
+          {
+            "id": "150",
+            "title": "BONUS - Il existe un programme spécifique pour les publics scolaires.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "151",
+            "title": "BONUS - Il existe une offre destinée au public de proximité.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Les services proposés aux enfants",
+        "items": [
+          {
+            "id": "152",
+            "title": "Des services et/ou équipements spécifiques pour les enfants sont mis à disposition du client.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. WC enfant, table à langer, chauffe biberon. Coef 3."
+          },
+          {
+            "id": "153",
+            "title": "Il y a des possibilités de visites adaptées aux enfants.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "154",
+            "title": "Les activités et/ou les supports pour les enfants sont proposés spontanément.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'activités. Coef 1."
+          },
+          {
+            "id": "155",
+            "title": "Les espaces et/ou les équipements à destination des enfants sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'espaces. Coef 3."
+          },
+          {
+            "id": "156",
+            "title": "Un affichage concernant la responsabilité des parents quant à l'utilisation des jeux est visible.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'aire de jeux. Coef 1."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Public scolaire et de proximité",
+        "items": [
+          {
+            "id": "157",
+            "title": "Il existe un référent en charge de l'accueil des publics scolaires.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "158",
+            "title": "Des dossiers pédagogiques sont à la disposition des enseignants et sont adaptés aux différents cycles.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "159",
+            "title": "Existence d'une salle pédagogique adaptée pour recevoir des scolaires.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "160",
+            "title": "Le site travaille en partenariat avec l'Éducation Nationale.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "161",
+            "title": "Le site travaille avec des enseignants sur des projets spécifiques.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "162",
+            "title": "Le site implique les populations locales dans ses activités.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "163",
+            "title": "Le site propose des visites et/ou activités adaptées aux publics en situation de handicap.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "164",
+            "title": "Le site propose des actions en faveur du public en marge des pratiques culturelles.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "165",
+            "title": "Le site participe aux différents événements nationaux.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Journées du patrimoine, Nuits des musées, etc. Coef 3."
+          },
+          {
+            "id": "166",
+            "title": "Le site a mis en place des expositions temporaires.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "167",
+            "title": "Le site édite des publications.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "168",
+            "title": "Le site organise des ateliers.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "169",
+            "title": "Si existant, le centre de documentation est en accès libre.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de centre de documentation. Coef 1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LES SANITAIRES",
+    "subSections": [
+      {
+        "subSectionName": "Les sanitaires",
+        "items": [
+          {
+            "id": "170",
+            "title": "Les sanitaires sont bien équipés.",
+            "type": "qualitative_nc",
+            "help": "Non concerné possible en l'absence de sanitaires. Lavabo, miroir, papier, savon, essuie-mains, poubelle, brosse, patère. Coef 3."
+          },
+          {
+            "id": "171",
+            "title": "Les sanitaires sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de sanitaires. Coef 3."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LA BOUTIQUE OU L'ESPACE DE VENTE",
+    "subSections": [
+      {
+        "subSectionName": "La boutique ou l'espace de vente",
+        "items": [
+          {
+            "id": "172",
+            "title": "La boutique ou espace de vente est propre et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "173",
+            "title": "L'aménagement de la boutique est attractif et la boutique est bien achalandée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "174",
+            "title": "Les horaires d'ouverture de la boutique doivent correspondre à l'activité du site.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "175",
+            "title": "La gamme de produits est diversifiée, et la gamme de prix est large.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Librairie, gadgets, produits enfants, etc. Coef 1."
+          },
+          {
+            "id": "176",
+            "title": "Les produits valorisent la thématique du site.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "177",
+            "title": "Sur demande un paquet cadeau est réalisé.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "178",
+            "title": "Le personnel est aimable, disponible et attentif aux besoins de la clientèle.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Capable d'apporter des renseignements. Coef 3."
+          },
+          {
+            "id": "179",
+            "title": "Le personnel de la boutique est capable de renseigner la clientèle et d'effectuer une transaction dans au moins une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "180",
+            "title": "BONUS - Le personnel de la boutique est capable de renseigner dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 1."
+          }
+        ]
+      },
+      {
+        "subSectionName": "La dégustation œnologique",
+        "items": [
+          {
+            "id": "181",
+            "title": "Au moins une dégustation gratuite est proposée, y compris aux groupes et aux familles.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "182",
+            "title": "Le professionnel introduit la dégustation en s'assurant de la qualité du vin ou du produit servi.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "183",
+            "title": "Les accessoires utilisés pour la dégustation de produits hors vins sont adaptés et en parfait état de propreté.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "184",
+            "title": "Les verres utilisés pour la dégustation de vins doivent être en verre, à pied et propres.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "185",
+            "title": "Le nombre de verres doit être adapté à la capacité d'accueil du site.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "186",
+            "title": "Le vin est dégusté à température idéale - présence d'un réfrigérateur.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "187",
+            "title": "Des crachoirs sont mis à disposition pour la dégustation du vin.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "188",
+            "title": "La personne en charge de l'accueil commente sa dégustation.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "189",
+            "title": "La personne en charge de l'accueil explique les modes de production et d'élaboration des produits proposés.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "190",
+            "title": "Le professionnel est à l'écoute du visiteur et adapte le déroulement de la dégustation.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "191",
+            "title": "Le professionnel est ambassadeur de ses produits et de son territoire.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Orientations touristiques. Coef 3."
+          },
+          {
+            "id": "192",
+            "title": "S'il pratique la vente par correspondance ou sur d'autres lieux, le professionnel en informe ses clients.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de vente par correspondance. Coef 1."
+          },
+          {
+            "id": "193",
+            "title": "Le point de vente est équipé de chaises, bancs ou tabourets.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de point de vente. Coef 1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "majorSectionName": "LA RESTAURATION DU SITE (si existante)",
+    "subSections": [
+      {
+        "subSectionName": "La restauration d'appoint",
+        "items": [
+          {
+            "id": "194",
+            "title": "L'espace de restauration d'appoint dispose de sièges.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si espace trop restreint. Coef 1."
+          },
+          {
+            "id": "195",
+            "title": "La salle de restaurant est propre et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "196",
+            "title": "La salle de restaurant est aménagée de manière confortable.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Assises, espace, stabilité. Coef 3."
+          },
+          {
+            "id": "197",
+            "title": "Le mobilier et la vaisselle de la restauration d'appoint sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "198",
+            "title": "Le personnel est souriant, accueillant et prend rapidement en charge le client.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "199",
+            "title": "L'affichage des tarifs est bien présenté.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "200",
+            "title": "Il existe un choix varié de produits.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Au moins deux catégories parmi boissons froides, chaudes, salé, sucré. Coef 1."
+          },
+          {
+            "id": "201",
+            "title": "Le personnel de la restauration d'appoint est capable d'assurer la prise en charge dans une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "202",
+            "title": "BONUS - Le personnel de la restauration d'appoint est capable d'assurer la prise en charge dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          }
+        ]
+      },
+      {
+        "subSectionName": "La restauration traditionnelle",
+        "items": [
+          {
+            "id": "203",
+            "title": "Le comportement du personnel et/ou la tenue vestimentaire permet une identification aisée à l'arrivée du client.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "204",
+            "title": "La tenue corporelle et vestimentaire du personnel de restaurant est propre et soignée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "205",
+            "title": "L'accueil est cordial à l'arrivée du client au restaurant.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "206",
+            "title": "La prise en charge du client au restaurant est efficace.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Priorité au client. Coef 3."
+          },
+          {
+            "id": "207",
+            "title": "La prise en charge est adaptée aux clientèles spécifiques.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si non observé. Coef 3."
+          },
+          {
+            "id": "208",
+            "title": "Si une réservation a été effectuée, elle est vérifiée avec le client.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si pas de réservation. Coef 3."
+          },
+          {
+            "id": "209",
+            "title": "Les cartes et menus sont soignés, attractifs et complets.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "210",
+            "title": "Si l'établissement propose des spécialités issues de la gastronomie locale, elles sont valorisées sur la carte.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence d'une gastronomie locale. Coef 1."
+          },
+          {
+            "id": "211",
+            "title": "La carte comporte au moins une entrée, un plat et un dessert à base de produits de saison et locaux.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Evaluation du nombre d'éléments respectés. Coef 9."
+          },
+          {
+            "id": "212",
+            "title": "Un menu enfant est proposé ou une possibilité de choisir des plats à la carte en portion réduite.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "213",
+            "title": "Les cartes et menus sont traduits en au moins en une langue étrangère.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de carte des menus. Coef 3."
+          },
+          {
+            "id": "214",
+            "title": "BONUS - La carte et les menus sont traduits dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "215",
+            "title": "La prise de commande est rapide et complète.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "216",
+            "title": "Le serveur doit être en mesure de conseiller le client (choix du vin, du plat, etc.).",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "217",
+            "title": "Les demandes spécifiques du client sont prises en compte.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "218",
+            "title": "Le serveur du restaurant s'assure de la satisfaction du client au moins une fois durant le repas.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "219",
+            "title": "Le serveur du restaurant est attentif au bon déroulement du repas.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Attente gérée, service simultané. Coef 9."
+          },
+          {
+            "id": "220",
+            "title": "Le service de la boisson au restaurant est adapté.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "221",
+            "title": "Le personnel de cuisine comprend au moins une personne qualifiée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. CAP/BEP cuisine, ou 3 ans d'expérience. Coef 1."
+          },
+          {
+            "id": "222",
+            "title": "Le personnel de salle est constitué d'au moins une personne qualifiée.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. CAP restaurant ou 3 ans d'expérience. Coef 1."
+          },
+          {
+            "id": "223",
+            "title": "L'accueil, la prise de commande, le service et le règlement de la note peuvent être assurés en au moins une langue étrangère.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "224",
+            "title": "BONUS - L'accueil, la prise de commande, le service et le règlement peuvent être assurés dans une deuxième langue étrangère.",
+            "type": "bonus",
+            "help": "Bonus - Noter Non concerné si réponse négative. Coef 3."
+          },
+          {
+            "id": "225",
+            "title": "La mise en place de la verrerie est adaptée à la consommation du client.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 1."
+          },
+          {
+            "id": "226",
+            "title": "La vaisselle et les couverts sont propres et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "227",
+            "title": "La salle de restaurant est propre et en bon état.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "228",
+            "title": "La salle de restaurant est aménagée de manière confortable.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Coef 3."
+          },
+          {
+            "id": "229",
+            "title": "L'entrée, le plat, le fromage et le dessert sont bien proportionnés, bien présentés et servis à la bonne température.",
+            "type": "qualitative_strict",
+            "help": "Pas de Non concerné possible. Coef 9."
+          },
+          {
+            "id": "230",
+            "title": "Le café est servi avec un accompagnement.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si pas de café ou d'infusion consommés. Coef 1."
+          },
+          {
+            "id": "231",
+            "title": "La boisson chaude est à bonne température et savoureuse.",
+            "type": "binary_nc",
+            "help": "Non concerné possible si pas de café ou d'infusion consommés. Coef 1."
+          }
+        ]
+      },
+      {
+        "subSectionName": "Les sanitaires de la restauration",
+        "items": [
+          {
+            "id": "232",
+            "title": "Des sanitaires dédiés à la restauration sont disponibles.",
+            "type": "binary_strict",
+            "help": "Pas de Non concerné possible. Validé si à moins de 200m. Coef 3."
+          },
+          {
+            "id": "233",
+            "title": "Les sanitaires sont bien équipés.",
+            "type": "qualitative_nc",
+            "help": "Non concerné possible en l'absence de sanitaires. Lavabo, miroir, savon, etc. Coef 3."
+          },
+          {
+            "id": "234",
+            "title": "Les sanitaires sont propres et en bon état.",
+            "type": "binary_nc",
+            "help": "Non concerné possible en l'absence de sanitaires. Coef 3."
+          }
+        ]
+      }
+    ]
+  }
+]

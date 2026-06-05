@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Container Audit - Destination d'Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        :root {
+            --primary: #1E3A8A; 
+            --primary-light: #EFF6FF;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --neutral: #9CA3AF;
+            --surface: #FFFFFF;
+            --background: #F3F4F6;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --radius: 12px;
+            --tap-size: 44px;
+            --z-sticky: 90;          /* Titres des sous-sections au scroll */
+            --z-header: 100;         /* Barre bleue en haut */
+            --z-overlay: 1000;       /* Fond noir transparent basique et modale d'aide */
+            --z-menu: 1001;          /* Menu latéral (doit passer sur l'overlay 1000) */
+            --z-modal-high: 2000;    /* Modales importantes (Photo, Profil, Nouvel Audit) */
+            --z-modal-content: 2001; /* Outils dans la modale photo (Boutons, GPS) */
+            --z-modal-top: 2500;     /* Modale de recadrage (doit passer PAR-DESSUS la photo) */
+            --z-toast: 3000;         /* Notifications éphémères (toujours au-dessus de tout) */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+        body { background-color: var(--background); color: var(--text-main); padding-bottom: 100px; }
+
+        /* HEADER & SEARCH */
+        .app-header { position: sticky; top: 0; background-color: var(--primary); color: white; padding: 16px; z-index: var(--z-header); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .header-top h1 { font-size: 1.1rem; font-weight: 600; }
+        .auditor-badge { font-size: 0.8rem; background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 20px; }
+        .search-container { position: relative; width: 100%; }
+        .search-container i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-input { width: 100%; height: var(--tap-size); padding: 0 16px 0 40px; border: none; border-radius: 8px; font-size: 1rem; background-color: white; outline: none; }
+        /* ACTIONS DU HEADER (Badge + Menu) */
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .hamburger-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; width: var(--tap-size); height: var(--tap-size); }
+
+        /* MENU HAMBURGER (SIDEBAR) */
+        .menu-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: var(--z-overlay); opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+        
+        .side-menu { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background: var(--surface); z-index: var(--z-menu); box-shadow: -4px 0 15px rgba(0,0,0,0.1); transition: right 0.3s ease; display: flex; flex-direction: column; }
+        .side-menu.active { right: 0; }
+        
+        .menu-header-side { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); background-color: var(--background); }
+        .menu-header-side h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
+        .close-menu-btn { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; width: var(--tap-size); height: var(--tap-size); display: flex; align-items: center; justify-content: center;}
+        
+        .menu-list { list-style: none; padding: 12px 0; }
+        .menu-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; color: var(--text-main); font-size: 1rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+        .menu-item:active { background-color: var(--background); }
+        .menu-item i { font-size: 1.2rem; color: var(--primary); width: 24px; text-align: center; }
+       /* SECTIONS & HIERARCHIE (Avec système d'accordéon) */
+        .major-section-container { margin-bottom: 32px; }
+        
+        .major-section-title { 
+            padding: 24px 16px 12px; 
+            font-size: 1.2rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            background: var(--background);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .sub-section-container { margin-bottom: 16px; }
+        
+        .sub-section-title { 
+            padding: 12px 16px; 
+            font-size: 0.9rem; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            position: sticky; 
+            top: 76px; 
+            background: rgba(243, 244, 246, 0.95); 
+            backdrop-filter: blur(4px);
+            z-index: var(--z-sticky); 
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Icônes dynamiques des accordéons */
+        .toggle-icon { transition: transform 0.3s ease; color: var(--text-muted); }
+        .major-section-title .toggle-icon { color: var(--primary); }
+        
+        /* Rotation de la flèche et masquage du contenu quand l'état est "collapsed" */
+        .collapsed > .major-section-title .toggle-icon,
+        .collapsed > .sub-section-title .toggle-icon { transform: rotate(-90deg); }
+        
+        .major-section-container.collapsed > .sub-section-container { display: none; }
+        .sub-section-container.collapsed > .criterion-card { display: none; }
+
+        /* CARDS */
+        .criterion-card { background-color: var(--surface); margin: 8px 16px; border-radius: var(--radius); padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid var(--border); transition: opacity 0.2s; }
+        .search-hidden { display: none !important; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .crit-meta { display: flex; flex-direction: column; gap: 4px; padding-right: 8px;}
+        .crit-number { font-size: 0.85rem; font-weight: 700; color: var(--primary); background-color: var(--primary-light); padding: 4px 8px; border-radius: 4px; display: inline-block; width: fit-content; }
+        .crit-title { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin-top: 4px; }
+        .help-btn { background: none; border: none; color: var(--primary); width: var(--tap-size); height: var(--tap-size); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+
+       /* RATING SYSTEMS */
+        .rating-container { margin-bottom: 16px; }
+        .rating-grid { display: grid; gap: 8px; }
+        
+        /* Grilles dynamiques selon le nombre de choix */
+        .grid-col-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-col-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-col-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-col-5 { grid-template-columns: repeat(5, 1fr); }
+        
+        .rating-btn { height: 50px; border: 2px solid var(--border); background-color: white; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+        
+        .rating-btn.active[data-val="4"] { border-color: var(--success); background-color: #ECFDF5; color: var(--success); }
+        .rating-btn.active[data-val="3"] { border-color: var(--warning); background-color: #FFFBEB; color: var(--warning); }
+        .rating-btn.active[data-val="2"] { border-color: #F97316; background-color: #FFF7ED; color: #F97316; }
+        .rating-btn.active[data-val="1"] { border-color: var(--danger); background-color: #FEF2F2; color: var(--danger); }
+        
+        .rating-btn.active[data-val="oui"] { border-color: var(--success); background-color: #ECFDF5; color: var(--success); }
+        .rating-btn.active[data-val="non"] { border-color: var(--danger); background-color: #FEF2F2; color: var(--danger); }
+        .rating-btn.active[data-val="nc"] { border-color: var(--neutral); background-color: #F3F4F6; color: var(--text-main); }
+
+        .rating-btn i { font-size: 1.1rem; }
+
+        /* INPUTS & MEDIAS */
+        .observation-area { width: 100%; min-height: 80px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 0.95rem; resize: vertical; margin-bottom: 12px; background-color: var(--background); }
+        .observation-area:focus { outline: 2px solid var(--primary); background-color: white; }
+        
+        .media-actions { display: flex; gap: 12px; }
+        .media-btn { flex: 1; height: var(--tap-size); border: 1px dashed var(--text-muted); background-color: transparent; border-radius: 8px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s; }
+        
+        /* États actifs des médias */
+        .media-btn.has-media { border: 2px solid var(--primary); color: var(--primary); background-color: var(--primary-light); border-style: solid; }
+        .media-btn.recording { border: 2px solid var(--danger); color: var(--danger); background-color: #FEF2F2; border-style: solid; animation: pulse 1.5s infinite; }
+
+        /* --- LECTEUR AUDIO --- */
+        .audio-container {
+            width: 100%;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .audio-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        
+        .audio-wrapper audio {
+            flex: 1;
+            height: 36px; /* Taille compacte pour mobile */
+            outline: none;
+        }
+        
+        .delete-audio-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* GALERIE MINIATURES */
+        .thumbnails-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .thumbnail-wrapper {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .thumbnail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer; /* Indique que l'image est cliquable */
+        }
+
+/* --- MODAL PHOTO PLEIN ÉCRAN & OUTILS --- */
+        .photo-modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.95);
+            display: none; align-items: center; justify-content: center;
+            z-index: var(--z-modal-high); padding: 16px;
+            opacity: 0; transition: opacity 0.2s ease;
+        }
+        .photo-modal-overlay.active { display: flex; opacity: 1; }
+        
+        .photo-modal-img {
+            max-width: 100%; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            transform: scale(0.95); transition: transform 0.2s ease;
+        }
+        .photo-modal-overlay.active .photo-modal-img { transform: scale(1); }
+        
+        /* La future barre d'outils pour les actions sur l'image */
+        .photo-modal-toolbar {
+            position: absolute; top: 20px; right: 20px;
+            display: flex; gap: 12px; z-index: var(--z-modal-content);
+        }
+        
+        /* Le bouton pour supprimer une miniature */
+        .delete-thumb-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .photo-action-btn, .photo-modal-close {
+            background: rgba(255,255,255,0.2); color: white;
+            border: none; border-radius: 50%;
+            width: var(--tap-size); height: var(--tap-size); font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            backdrop-filter: blur(4px); transition: background 0.2s;
+        }
+        
+        /* La bulle d'information GPS */
+        .gps-info-box {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,255,255,0.95); color: var(--text-main);
+            padding: 12px 16px; border-radius: 12px;
+            display: none; align-items: center; gap: 12px; z-index: var(--z-modal-content);
+            font-family: monospace; font-size: 1rem; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .copy-btn {
+            background: var(--primary); border: none; color: white;
+            border-radius: 6px; padding: 8px 12px; cursor: pointer;
+            display: flex; align-items: center; gap: 6px; font-weight: 600; font-family: inherit;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* MODAL */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; opacity: 0; transition: opacity 0.2s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: white; padding: 24px; border-radius: var(--radius); width: 100%; max-width: 400px; transform: translateY(20px); transition: transform 0.2s; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-title { margin-bottom: 12px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; color: var(--primary); }
+        .modal-body { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
+        .modal-close { width: 100%; height: var(--tap-size); background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; }
+
+        /* Badge Coefficient */
+        .crit-coeff { 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            color: white; 
+            background-color: var(--primary); 
+            padding: 4px 8px; 
+            border-radius: 4px; 
+            margin-left: 8px;
+        }
+        /* Badge Tag Personnalisé */
+        .crit-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: capitalize;
+            border: 1px solid rgba(30, 58, 138, 0.1);
+        }
+        /* --- TABLEAU DE BORD (PAGE D'ACCUEIL) --- */
+        .dashboard-container { padding: 16px; padding-bottom: 40px; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .dashboard-title { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+        .new-audit-btn { background-color: var(--success); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2); }
+        .new-audit-btn:active { transform: scale(0.98); }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 650px) { .dashboard-grid { grid-template-columns: repeat(2, 1fr); } }
+        
+        .audit-summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        
+        .audit-card-main { display: flex; gap: 16px; }
+        .audit-card-img-container { width: 75px; height: 75px; border-radius: 8px; background: var(--background); border: 1px solid var(--border); position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.4rem; overflow: hidden; }
+        .audit-card-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .audit-card-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
+        .audit-card-name { font-size: 1.05rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .audit-card-date { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+        .audit-card-count { font-size: 0.85rem; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 4px; }
+        
+        .audit-card-actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+        .card-action-btn { flex: 1; height: 36px; border-radius: 6px; border: 1px solid var(--border); background: white; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-main); }
+        .card-action-btn:active { background: var(--background); }
+        .card-action-btn.btn-delete { color: var(--danger); border-color: #FEE2E2; }
+        .card-action-btn.btn-delete:active { background: #FEF2F2; }
+        .card-action-btn.btn-open { background: var(--primary); color: white; border: none; }
+        .card-action-btn.btn-open:active { opacity: 0.9; }
+        
+        .thumb-upload-label { position: absolute; bottom: 0; right: 0; background: rgba(0,0,0,0.6); color: white; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; cursor: pointer; border-radius: 6px 0 0 0; }
+        
+        /* Bouton retour accueil dans le header */
+        .back-home-btn { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; display: none; align-items: center; justify-content: center; width: var(--tap-size); height: var(--tap-size); margin-right: 4px; }
+        /* --- TOAST NOTIFICATION --- */
+        .toast-container {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: var(--z-toast);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            background-color: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* --- STYLES DE L'ÉDITEUR DE GRILLE --- */
+        .builder-toggle-icon { transition: transform 0.3s ease; color: var(--primary); font-size: 1.2rem; width: 30px; text-align: center; cursor: pointer; }
+        
+        /* Masquer le contenu quand c'est replié */
+        .builder-section.collapsed .sub-sections-container,
+        .builder-section.collapsed .card-action-btn { display: none !important; }
+        .builder-section.collapsed .builder-toggle-icon { transform: rotate(-90deg); }
+        
+        .builder-subsection.collapsed .criteria-container,
+        .builder-subsection.collapsed .card-action-btn { display: none !important; }
+        .builder-subsection.collapsed .builder-toggle-icon { transform: rotate(-90deg); }
+        /* --- NOUVEAUX OUTILS DE DESSIN --- */
+        .draw-tool-btn {
+            background: none; border: none; color: white; font-size: 1.2rem; 
+            width: 32px; height: 32px; border-radius: 4px; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .draw-tool-btn.active { background: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+        <div class="header-top">
+            <div style="display: flex; align-items: center;">
+                <button id="backHomeBtn" class="back-home-btn" onclick="switchView('dashboard')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1>Audit Qualité <span id="currentFileName" style="font-size: 0.85rem; font-weight: 400; opacity: 0.85;"></span></h1>
+            </div>
+            <div class="header-actions">
+                <span class="auditor-badge"><i class="fa-solid fa-user-shield"></i> Karim SADHA</span>
+                <button class="hamburger-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="search-container" id="headerSearchContainer" style="display: none;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un critère...">
+        </div>
+    </header>
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+    <nav class="side-menu" id="sideMenu">
+        <div class="menu-header-side">
+            <h2>Options d'audit</h2>
+            <button class="close-menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="menu-list">
+            <li>
+                <button type="button" class="menu-item" onclick="openProfileModal()" style="width: 100%; text-align: left; background: none; border: none; font-family: inherit; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
+                    <i class="fa-solid fa-user-gear" style="width: 24px; text-align: center;"></i>
+                    <span>Modifier mon profil</span>
+                </button>
+            </li>
+
+            <li>
+                <label for="importJsonInput" class="menu-item">
+                    <i class="fa-solid fa-file-import"></i> 
+                    <span>Charger un audit (ZIP/JSON)</span>
+                </label>
+                <input type="file" id="importJsonInput" accept=".zip, .json" style="display: none;" onchange="handleFileImport(event)">
+            </li>
+            
+            <li>
+                <button type="button" class="menu-item" onclick="saveCurrentAudit()" 
+                        style="width: 100%; text-align: left; background: none; border: none; font-family: inherit; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
+                    <i class="fa-solid fa-floppy-disk" style="width: 24px; text-align: center;"></i>
+                    <span>Sauvegarder l'audit</span>
+                </button>
+            </li>
+
+            <li>
+                <button type="button" class="menu-item" onclick="closeAndExport()" 
+                        style="width: 100%; text-align: left; background: none; border: none; font-family: inherit; cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
+                    <i class="fa-solid fa-file-export" style="width: 24px; text-align: center;"></i>
+                    <span>Exporter (JSON)</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+    <main id="app-container">
+        </main>
+
+    <div class="modal-overlay" id="helpModal" onclick="closeHelpModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 class="modal-title"><i class="fa-solid fa-circle-info"></i> Consignes d'audit</h3>
+            <div class="modal-body" id="modalText"></div>
+            <button class="modal-close" onclick="closeHelpModal()">J'ai compris</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="cropModal" style="z-index: var(--z-modal-top);">
+        <div class="modal-content" style="max-width: 95vw; width: 100%; height: 85vh; display: flex; flex-direction: column; padding: 16px;">
+            <h3 class="modal-title" style="margin-bottom: 16px;"><i class="fa-solid fa-crop-simple"></i> Recadrer la preuve visuelle</h3>
+            
+            <div style="flex: 1; min-height: 0; background: #000; border-radius: 8px; overflow: hidden; margin-bottom: 16px; position: relative;">
+                <img id="imageToCrop" src="" style="display: block; max-width: 100%;">
+            </div>
+            
+            <div style="display: flex; gap: 12px; flex-shrink: 0;">
+                <button class="modal-close" style="background: var(--danger); flex: 1;" onclick="cancelCrop()">Annuler</button>
+                <button class="modal-close" style="background: var(--success); flex: 1;" onclick="confirmCrop()">Valider</button>
+            </div>
+        </div>
+    </div>
+    <div class="photo-modal-overlay modal-high" id="photoModal">
+        
+        <div class="photo-modal-toolbar" id="photoToolbarStandard" onclick="event.stopPropagation()">
+            <button onclick="closePhotoModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; margin-right: auto;"><i class="fa-solid fa-arrow-left"></i></button>
+            
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button onclick="startAnnotation()" style="background: var(--primary); border: none; color: white; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    <i class="fa-solid fa-paintbrush"></i> Annoter
+                </button>
+                
+                <button class="photo-action-btn" id="btnCropPhoto" onclick="startCropFromModal()" title="Rogner la photo">
+                    <i class="fa-solid fa-crop-simple"></i>
+                </button>
+                
+                <button class="photo-action-btn" id="btnShowGps" onclick="toggleGpsInfo()" title="Afficher les coordonnées GPS">
+                    <i class="fa-solid fa-location-dot"></i>
+                </button>
+            </div>
+        </div>
+        <div id="photoToolbarDraw" style="display: none; position: absolute; top: 20px; left: 20px; right: 20px; justify-content: space-between; align-items: flex-start; z-index: var(--z-modal-content);" onclick="event.stopPropagation()">
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                    <button class="draw-tool-btn active" onclick="setDrawTool('freehand', this)" title="Pinceau libre"><i class="fa-solid fa-pen"></i></button>
+                    <button class="draw-tool-btn" onclick="setDrawTool('ellipse', this)" title="Entourer (Ellipse)"><i class="fa-regular fa-circle"></i></button>
+                    <button class="draw-tool-btn" onclick="setDrawTool('arrow', this)" title="Flèche"><i class="fa-solid fa-arrow-right-long"></i></button>
+                </div>
+                <div style="display: flex; gap: 12px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                    <div class="draw-color-btn active" style="background: #EF4444;" onclick="setDrawColor('#EF4444', this)"></div> 
+                    <div class="draw-color-btn" style="background: #10B981;" onclick="setDrawColor('#10B981', this)"></div> 
+                    <div class="draw-color-btn" style="background: #F59E0B;" onclick="setDrawColor('#F59E0B', this)"></div> 
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                <button onclick="undoDraw()" title="Annuler (Ctrl+Z)" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-rotate-left"></i></button>
+                <button onclick="redoDraw()" title="Rétablir (Ctrl+Y)" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-rotate-right"></i></button>
+                <button onclick="cancelAnnotation()" title="Quitter" style="background: none; border: none; color: var(--danger); font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="saveAnnotation()" title="Valider" style="background: none; border: none; color: var(--success); font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-check"></i></button>
+            </div>
+        </div>
+
+        <div id="photoZoomWrapper" style="position: relative; display: inline-block; transition: transform 0.2s ease; transform-origin: center;">
+            <img class="photo-modal-img" id="photoModalImg" src="" alt="Aperçu" style="display: block; max-width: 100vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin: 0; transform: none;" onclick="event.stopPropagation()">
+            <canvas id="annotationCanvas" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; background: transparent; cursor: crosshair; border-radius: 8px;" onclick="event.stopPropagation()"></canvas>
+        </div>
+        
+        <div id="gpsInfoBox" class="gps-info-box" onclick="event.stopPropagation()">
+            <span id="gpsCoordinatesText"></span>
+            <button onclick="copyGps()" class="copy-btn"><i class="fa-solid fa-copy"></i> Copier</button>
+        </div>
+        <div id="photoToolbarDraw" style="display: none; position: absolute; top: 20px; left: 20px; right: 20px; justify-content: space-between; align-items: flex-start; z-index: var(--z-modal-content);" onclick="event.stopPropagation()">
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                    <button class="draw-tool-btn active" onclick="setDrawTool('freehand', this)" title="Pinceau libre"><i class="fa-solid fa-pen"></i></button>
+                    <button class="draw-tool-btn" onclick="setDrawTool('ellipse', this)" title="Entourer (Ellipse)"><i class="fa-regular fa-circle"></i></button>
+                    <button class="draw-tool-btn" onclick="setDrawTool('arrow', this)" title="Flèche"><i class="fa-solid fa-arrow-right-long"></i></button>
+                </div>
+                <div style="display: flex; gap: 12px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                    <div class="draw-color-btn active" style="background: #EF4444;" onclick="setDrawColor('#EF4444', this)"></div> 
+                    <div class="draw-color-btn" style="background: #10B981;" onclick="setDrawColor('#10B981', this)"></div> 
+                    <div class="draw-color-btn" style="background: #F59E0B;" onclick="setDrawColor('#F59E0B', this)"></div> 
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 8px; backdrop-filter: blur(4px);">
+                <button onclick="undoDraw()" title="Annuler (Ctrl+Z)" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-rotate-left"></i></button>
+                <button onclick="redoDraw()" title="Rétablir (Ctrl+Y)" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-rotate-right"></i></button>
+                <button onclick="cancelAnnotation()" title="Quitter" style="background: none; border: none; color: var(--danger); font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="saveAnnotation()" title="Valider" style="background: none; border: none; color: var(--success); font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-check"></i></button>
+            </div>
+        </div>
+        
+        <img class="photo-modal-img" id="photoModalImg" src="" alt="Aperçu" onclick="event.stopPropagation()">
+        
+        <canvas class="photo-modal-img" id="annotationCanvas" style="display: none; touch-action: none; background: transparent; cursor: crosshair;" onclick="event.stopPropagation()"></canvas>
+        
+        <div id="gpsInfoBox" class="gps-info-box" onclick="event.stopPropagation()">
+            <span id="gpsCoordinatesText"></span>
+            <button onclick="copyGps()" class="copy-btn"><i class="fa-solid fa-copy"></i> Copier</button>
+        </div>
+    </div>
+        
+    <script>
+// 1. DONNÉES DU RÉFÉRENTIEL
+
+// 2. MOTEUR DE RENDU (Mise à jour avec Accordéon)
+        const appContainer = document.getElementById('app-container');
+
+        function generateHTML() {
+            if (!activeReferentiel) return; // Sécurité : on s'assure qu'une grille est bien chargée
+
+            let htmlContent = '';
+
+            // Boucle sur les Grandes Parties du référentiel chargé depuis la base de données
+            activeReferentiel.sections.forEach(majorSection => {
+                htmlContent += `<div class="major-section-container">`;
+                htmlContent += `
+                    <div class="major-section-title" onclick="toggleSection(this)">
+                        <span>${majorSection.majorSectionName}</span>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </div>`;
+
+                // Boucle sur les Sous-Parties
+                majorSection.subSections.forEach(subSection => {
+                    htmlContent += `<div class="sub-section-container" data-section="${subSection.subSectionName.toLowerCase()}">`;
+                    htmlContent += `
+                        <div class="sub-section-title" onclick="toggleSection(this)">
+                            <span>${subSection.subSectionName}</span>
+                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                        </div>`;
+
+                    // Boucle sur les Critères
+                    subSection.items.forEach(crit => {
+                        let ratingHTML = '';
+                        
+                        // Génération des boutons selon les 5 types
+                        if (crit.type === 'binary_strict') {
+                            ratingHTML = `
+                                <div class="rating-grid grid-col-2">
+                                    <button class="rating-btn" data-val="oui" onclick="selectRating(this)"><i class="fa-solid fa-check"></i><span>Oui</span></button>
+                                    <button class="rating-btn" data-val="non" onclick="selectRating(this)"><i class="fa-solid fa-xmark"></i><span>Non</span></button>
+                                </div>`;
+                        } else if (crit.type === 'binary_nc') {
+                            ratingHTML = `
+                                <div class="rating-grid grid-col-3">
+                                    <button class="rating-btn" data-val="oui" onclick="selectRating(this)"><i class="fa-solid fa-check"></i><span>Oui</span></button>
+                                    <button class="rating-btn" data-val="non" onclick="selectRating(this)"><i class="fa-solid fa-xmark"></i><span>Non</span></button>
+                                    <button class="rating-btn" data-val="nc" onclick="selectRating(this)"><i class="fa-solid fa-minus"></i><span>N/C</span></button>
+                                </div>`;
+                        } else if (crit.type === 'qualitative_strict') {
+                            ratingHTML = `
+                                <div class="rating-grid grid-col-4">
+                                    <button class="rating-btn" data-val="4" onclick="selectRating(this)"><i class="fa-solid fa-star"></i><span>Très sat.</span></button>
+                                    <button class="rating-btn" data-val="3" onclick="selectRating(this)"><i class="fa-solid fa-thumbs-up"></i><span>Sat.</span></button>
+                                    <button class="rating-btn" data-val="2" onclick="selectRating(this)"><i class="fa-solid fa-thumbs-down"></i><span>Insat.</span></button>
+                                    <button class="rating-btn" data-val="1" onclick="selectRating(this)"><i class="fa-solid fa-triangle-exclamation"></i><span>Très ins.</span></button>
+                                </div>`;
+                        } else if (crit.type === 'qualitative_nc') {
+                            ratingHTML = `
+                                <div class="rating-grid grid-col-5">
+                                    <button class="rating-btn" data-val="4" onclick="selectRating(this)"><i class="fa-solid fa-star"></i><span>Très sat.</span></button>
+                                    <button class="rating-btn" data-val="3" onclick="selectRating(this)"><i class="fa-solid fa-thumbs-up"></i><span>Sat.</span></button>
+                                    <button class="rating-btn" data-val="2" onclick="selectRating(this)"><i class="fa-solid fa-thumbs-down"></i><span>Insat.</span></button>
+                                    <button class="rating-btn" data-val="1" onclick="selectRating(this)"><i class="fa-solid fa-triangle-exclamation"></i><span>Très ins.</span></button>
+                                    <button class="rating-btn" data-val="nc" onclick="selectRating(this)"><i class="fa-solid fa-minus"></i><span>N/C</span></button>
+                                </div>`;
+                        } else if (crit.type === 'bonus') {
+                            ratingHTML = `
+                                <div class="rating-grid grid-col-2">
+                                    <button class="rating-btn" data-val="oui" onclick="selectRating(this)"><i class="fa-solid fa-check"></i><span>Oui</span></button>
+                                    <button class="rating-btn" data-val="nc" onclick="selectRating(this)"><i class="fa-solid fa-minus"></i><span>N/C</span></button>
+                                </div>`;
+                        }
+                        // --- NOUVEAU : Génération HTML des tags ---
+                        let tagsHTML = '';
+                        if (crit.tags && Array.isArray(crit.tags)) {
+                            crit.tags.forEach(tag => {
+                                if (tag.trim() !== "") {
+                                    tagsHTML += `<span class="crit-tag"><i class="fa-solid fa-tag" style="font-size:0.7rem;"></i> ${tag}</span>`;
+                                }
+                            });
+                        }
+
+                        htmlContent += `
+                            <article class="criterion-card" data-crit-id="${crit.id}" data-search="${crit.id} ${crit.title.toLowerCase()}">
+                                <div class="card-header">
+                                    <div class="crit-meta">
+                                        <!-- Affichage flex-wrap pour que les tags s'adaptent bien sur les petits écrans -->
+                                        <div style="margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                                            <span class="crit-number">Critère ${crit.id}</span>
+                                            <span class="crit-coeff">Coef ${crit.coef}</span>
+                                            ${tagsHTML}
+                                        </div>
+                                        <h2 class="crit-title">${crit.title}</h2>
+                                    </div>
+                                    <button class="help-btn" onclick="openHelpModal('${crit.id}', '${crit.help.replace(/'/g, "\\'").replace(/"/g, "&quot;")}')">
+                                        <i class="fa-solid fa-circle-question"></i>
+                                    </button>
+                                </div>
+                                <div class="rating-container">
+                                    ${ratingHTML}
+                                </div>
+                                <textarea class="observation-area" placeholder="Observations, constats, justifications..."></textarea>
+                                
+                                <div class="media-actions" style="gap: 8px;">
+                                    <!-- ... Le reste des boutons médias reste identique ... -->
+                                    <button class="media-btn audio-btn" data-has-audio="false" onclick="toggleAudio(this)" style="font-size: 0.85rem; padding: 0 4px;">
+                                        <i class="fa-solid fa-microphone"></i> <span class="btn-text">Audio</span>
+                                    </button>
+                                    <label class="media-btn photo-btn camera-btn" data-has-photo="false" style="font-size: 0.85rem; padding: 0 4px;">
+                                        <i class="fa-solid fa-camera"></i> <span class="btn-text">Caméra</span>
+                                        <input type="file" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(this)">
+                                    </label>
+                                    <label class="media-btn photo-btn gallery-btn" data-has-photo="false" style="font-size: 0.85rem; padding: 0 4px;">
+                                        <i class="fa-solid fa-image"></i> <span class="btn-text">Galerie</span>
+                                        <input type="file" accept="image/*" style="display: none;" onchange="handlePhoto(this)">
+                                    </label>
+                                </div>
+                                <div class="audio-container"></div>
+                                <div class="thumbnails-container"></div>
+                            </article>
+                        `;
+                    });
+                    htmlContent += `</div>`;
+                });
+                htmlContent += `</div>`;
+            });
+
+            appContainer.innerHTML = htmlContent;
+        }
+
+        // 3. LOGIQUE DES BOUTONS DE NOTATION
+        function selectRating(button) {
+            const parent = button.closest('.rating-grid');
+            parent.querySelectorAll('.rating-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        // ==========================================
+        // 4. GESTION DES MÉDIAS (VRAI DICTAPHONE)
+        // ==========================================
+        function toggleAudio(btn) {
+            const card = btn.closest('.criterion-card');
+            const container = card.querySelector('.audio-container');
+            const textSpan = btn.querySelector('.btn-text');
+            const hasAudio = btn.getAttribute('data-has-audio') === 'true';
+            const isRecording = btn.classList.contains('recording');
+
+            // On limite à 1 seule note vocale par critère pour ne pas surcharger l'interface
+            if (hasAudio) {
+                alert("Une note vocale existe déjà. Veuillez la supprimer à l'aide de la croix rouge pour en enregistrer une nouvelle.");
+                return;
+            }
+
+            if (!isRecording) {
+                // 1. DÉMARRER L'ENREGISTREMENT
+                // Demande l'autorisation d'utiliser le micro
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        const mediaRecorder = new MediaRecorder(stream);
+                        btn._mediaRecorder = mediaRecorder;
+                        btn._audioChunks = [];
+
+                        // Stockage des données audio au fur et à mesure
+                        mediaRecorder.ondataavailable = e => {
+                            if (e.data.size > 0) btn._audioChunks.push(e.data);
+                        };
+
+                        // Action quand on arrête l'enregistrement
+                        mediaRecorder.onstop = () => {
+                            
+                            // --- LA CORRECTION EST ICI ---
+                            // On récupère le format natif généré par le smartphone (ex: audio/webm) pour que le lecteur puisse le décoder
+                            const audioType = mediaRecorder.mimeType || 'audio/webm';
+                            const audioBlob = new Blob(btn._audioChunks, { type: audioType });
+                            // -----------------------------
+                            
+                            // Conversion en Base64
+                            const reader = new FileReader();
+                            reader.readAsDataURL(audioBlob);
+                            reader.onloadend = function() {
+                                const base64Audio = reader.result;
+                                
+                                // Création de l'interface du lecteur
+                                const wrapper = document.createElement('div');
+                                wrapper.className = 'audio-wrapper';
+                                
+                                const audioEl = document.createElement('audio');
+                                audioEl.controls = true;
+                                audioEl.src = base64Audio;
+                                audioEl.setAttribute('data-base64', base64Audio); // Prêt pour l'export JSON
+                                
+                                const deleteBtn = document.createElement('button');
+                                deleteBtn.className = 'delete-audio-btn';
+                                deleteBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                                
+                                // Suppression de la note vocale
+                                deleteBtn.onclick = function() {
+                                    wrapper.remove();
+                                    btn.classList.remove('has-media');
+                                    btn.setAttribute('data-has-audio', 'false');
+                                    textSpan.innerText = "Audio";
+                                };
+                                
+                                wrapper.appendChild(audioEl);
+                                wrapper.appendChild(deleteBtn);
+                                container.appendChild(wrapper);
+                                
+                                // Mise à jour de l'apparence du bouton
+                                btn.classList.add('has-media');
+                                btn.setAttribute('data-has-audio', 'true');
+                                textSpan.innerText = "Note vocale";
+                            };
+
+                            // On éteint proprement le micro du smartphone
+                            stream.getTracks().forEach(track => track.stop());
+                        };
+
+                        // On lance le moteur
+                        mediaRecorder.start();
+                        btn.classList.add('recording');
+                        textSpan.innerText = "Enregistrement...";
+                    })
+                    .catch(err => {
+                        console.error("Erreur micro :", err);
+                        alert("Impossible d'accéder au microphone. Vérifiez que l'application tourne sur localhost et que vous avez autorisé l'accès au micro.");
+                    });
+            } else {
+                // 2. STOPPER L'ENREGISTREMENT
+                if (btn._mediaRecorder && btn._mediaRecorder.state !== "inactive") {
+                    btn._mediaRecorder.stop();
+                    btn.classList.remove('recording');
+                    textSpan.innerText = "Traitement...";
+                }
+            }
+        }
+
+// ==========================================
+        // GESTION DES PHOTOS, RECADRAGE ET MINIATURES
+        // ==========================================
+        let cropper = null;
+        let currentCropContext = null; 
+
+        function handlePhoto(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const origin = input.closest('.camera-btn') ? 'camera' : 'gallery';
+                const card = input.closest('.criterion-card');
+                const container = card.querySelector('.thumbnails-container');
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // COMPRESSION AUTOMATIQUE (sans ouvrir le rogneur)
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        let width = img.width;
+                        let height = img.height;
+
+                        // On limite la taille à 1200px pour alléger la sauvegarde
+                        if (width > 1200 || height > 1200) {
+                            if (width > height) {
+                                height = Math.round((height * 1200) / width);
+                                width = 1200;
+                            } else {
+                                width = Math.round((width * 1200) / height);
+                                height = 1200;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+
+                        // INJECTION DIRECTE DANS L'INTERFACE
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'thumbnail-wrapper';
+                        
+                        const imgEl = document.createElement('img');
+                        imgEl.src = compressedBase64;
+                        imgEl.className = 'thumbnail-img';
+                        imgEl.setAttribute('data-base64', compressedBase64);
+                        imgEl.setAttribute('data-origin', origin);
+                        imgEl.setAttribute('data-gps', ''); 
+                        
+                        imgEl.onclick = function() { openPhotoModal(this); };
+                        
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.className = 'delete-thumb-btn';
+                        deleteBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                        deleteBtn.onclick = function() {
+                            if (confirm("Êtes-vous sûr de vouloir supprimer définitivement cette photo ?")) {
+                                wrapper.remove();
+                                updatePhotoState(card);
+                            }
+                        };
+                        
+                        wrapper.appendChild(imgEl);
+                        wrapper.appendChild(deleteBtn);
+                        container.appendChild(wrapper);
+                        updatePhotoState(card);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+            input.value = ''; 
+        }
+
+        // ... LAISSE ICI TES FONCTIONS openCropModal() ET cancelCrop() ...
+
+        function confirmCrop() {
+            if (!cropper || !currentCropContext) return;
+            
+            const canvas = cropper.getCroppedCanvas({ maxWidth: 1200, maxHeight: 1200 });
+            const croppedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+            
+            // MISE À JOUR DE L'IMAGE EXISTANTE (On ne recrée plus de miniature)
+            currentCropContext.imgElement.src = croppedBase64;
+            currentCropContext.imgElement.setAttribute('data-base64', croppedBase64);
+            currentCropContext.imgElement.removeAttribute('data-annotation');
+            
+            cancelCrop();
+            showToast("Photo recadrée avec succès !");
+        }
+
+        // --- L'ÉDITEUR DE RECADRAGE ---
+        function openCropModal(imageSrc) {
+            const cropModal = document.getElementById('cropModal');
+            const imageToCrop = document.getElementById('imageToCrop');
+            
+            imageToCrop.src = imageSrc;
+            cropModal.classList.add('active');
+
+            if (cropper) { cropper.destroy(); }
+            
+            // Délai pour laisser le DOM afficher la modale avant d'initier Cropper
+            setTimeout(() => {
+                cropper = new Cropper(imageToCrop, {
+                    viewMode: 2, // Empêche de rogner en dehors de l'image
+                    dragMode: 'move', // Parfait pour le tactile
+                    autoCropArea: 0.9,
+                    restore: false,
+                    guides: true,
+                    center: true,
+                    highlight: false,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    toggleDragModeOnDblclick: false,
+                });
+            }, 100);
+        }
+
+        function cancelCrop() {
+            const cropModal = document.getElementById('cropModal');
+            cropModal.classList.remove('active');
+            
+            if (cropper) { 
+                cropper.destroy(); 
+                cropper = null; 
+            }
+            currentCropContext = null;
+            
+            // On libère la mémoire en vidant l'image après la transition CSS
+            setTimeout(() => {
+                document.getElementById('imageToCrop').src = '';
+            }, 200);
+        }
+        
+        function updatePhotoState(card) {
+            const container = card.querySelector('.thumbnails-container');
+            
+            // On compte séparément en cherchant le fameux marqueur
+            const cameraCount = container.querySelectorAll('.thumbnail-img[data-origin="camera"]').length;
+            const galleryCount = container.querySelectorAll('.thumbnail-img[data-origin="gallery"]').length;
+            
+            // Mise à jour du bouton Caméra
+            const cameraBtn = card.querySelector('.camera-btn');
+            if (cameraBtn) {
+                const cameraText = cameraBtn.querySelector('.btn-text');
+                if (cameraCount > 0) {
+                    cameraBtn.classList.add('has-media');
+                    cameraBtn.setAttribute('data-has-photo', 'true');
+                    cameraText.innerText = cameraCount + (cameraCount > 1 ? " Caméras" : " Caméra");
+                } else {
+                    cameraBtn.classList.remove('has-media');
+                    cameraBtn.setAttribute('data-has-photo', 'false');
+                    cameraText.innerText = "Caméra";
+                }
+            }
+
+            // Mise à jour du bouton Galerie
+            const galleryBtn = card.querySelector('.gallery-btn');
+            if (galleryBtn) {
+                const galleryText = galleryBtn.querySelector('.btn-text');
+                if (galleryCount > 0) {
+                    galleryBtn.classList.add('has-media');
+                    galleryBtn.setAttribute('data-has-photo', 'true');
+                    galleryText.innerText = galleryCount + (galleryCount > 1 ? " Galeries" : " Galerie");
+                } else {
+                    galleryBtn.classList.remove('has-media');
+                    galleryBtn.setAttribute('data-has-photo', 'false');
+                    galleryText.innerText = "Galerie";
+                }
+            }
+        }
+
+        // 5. GESTION MODAL ET RECHERCHE
+// 5. GESTION MODAL ET RECHERCHE
+        const modal = document.getElementById('helpModal');
+        const modalText = document.getElementById('modalText');
+
+        function openHelpModal(critId, text) {
+            // 1. On cible le titre et on le modifie dynamiquement
+            const modalTitle = document.querySelector('#helpModal .modal-title');
+            modalTitle.innerHTML = `<i class="fa-solid fa-circle-info"></i> Consigne critère ${critId}`;
+            
+            // 2. On injecte le texte d'aide
+            modalText.innerText = text;
+            
+            // 3. On affiche la modale
+            modal.classList.add('active');
+        }
+
+        function closeHelpModal(event) {
+            if (!event || event.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+// FONCTION D'ACCORDÉON
+        function toggleSection(element) {
+            // Cible le conteneur parent (major-section ou sub-section) et bascule la classe 'collapsed'
+            const container = element.parentElement;
+            container.classList.toggle('collapsed');
+        }
+
+        // ==========================================
+        // 4. MOTEUR DE RECHERCHE INTELLIGENT
+        // ==========================================
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            // 1. Filtrer les cartes de critères
+            document.querySelectorAll('.criterion-card').forEach(card => {
+                const searchString = card.getAttribute('data-search');
+                // Sécurité : on vérifie que searchString existe bien
+                if (searchString && searchString.includes(searchTerm)) {
+                    card.classList.remove('search-hidden');
+                } else {
+                    card.classList.add('search-hidden');
+                }
+            });
+
+            // 2. Gérer l'affichage des Sous-Parties
+            document.querySelectorAll('.sub-section-container').forEach(subSection => {
+                const visibleCards = subSection.querySelectorAll('.criterion-card:not(.search-hidden)');
+                
+                if (searchTerm !== "") {
+                    if (visibleCards.length > 0) {
+                        subSection.classList.remove('search-hidden');
+                        subSection.classList.remove('collapsed');
+                    } else {
+                        subSection.classList.add('search-hidden');
+                    }
+                } else {
+                    subSection.classList.remove('search-hidden');
+                }
+            });
+
+            // 3. Gérer l'affichage des Grandes Parties
+            document.querySelectorAll('.major-section-container').forEach(majorSection => {
+                const visibleCards = majorSection.querySelectorAll('.criterion-card:not(.search-hidden)');
+                
+                if (searchTerm !== "") {
+                    if (visibleCards.length > 0) {
+                        majorSection.classList.remove('search-hidden');
+                        majorSection.classList.remove('collapsed');
+                    } else {
+                        majorSection.classList.add('search-hidden');
+                    }
+                } else {
+                    majorSection.classList.remove('search-hidden');
+                }
+            });
+        });
+        // ==========================================
+        // 9. BASE DE DONNÉES LOCALE (IndexedDB) & NAVIGATION STATE
+        // ==========================================
+        const dbName = "AuditAppDB";
+        const dbVersion = 2;
+        let db;
+        let currentView = 'dashboard'; 
+        let currentAuditId = "";
+        let currentAuditName = "";
+        let currentAuditMetadata = null;
+        let currentAuditThumbnail = null;
+
+        function updateHeaderName() {
+            const headerSpan = document.getElementById('currentFileName');
+            if (headerSpan) {
+                headerSpan.innerText = currentView === 'audit' ? `- ${currentAuditName}` : '';
+            }
+        }
+
+// Connexion initiale à IndexedDB et mise à jour de l'architecture
+        function initDB() {
+            const request = indexedDB.open(dbName, dbVersion);
+            
+            // Cette fonction s'exécute car on est passé à dbVersion = 2
+            request.onupgradeneeded = function(e) {
+                db = e.target.result;
+                
+                // Table 1 : Les audits (sécurité au cas où)
+                if (!db.objectStoreNames.contains('audits')) {
+                    db.createObjectStore('audits', { keyPath: 'id' });
+                }
+                
+                // Table 2 : Les grilles d'évaluation (NOUVEAU)
+                if (!db.objectStoreNames.contains('referentiels')) {
+                    db.createObjectStore('referentiels', { keyPath: 'id' });
+                }
+            };
+            
+            request.onsuccess = function(e) {
+                db = e.target.result;
+                console.log("Base de données IndexedDB V2 prête !");
+                
+                // Au lieu de lancer direct le dashboard, on vérifie si la grille de base est installée
+                seedDefaultReferentiel(); 
+            };
+            
+            request.onerror = function(e) { console.error("Erreur IndexedDB", e); };
+        }
+
+        // Fonction pour télécharger et injecter le référentiel par défaut
+        // Fonction pour télécharger et injecter le référentiel par défaut
+        function seedDefaultReferentiel() {
+            const defaultRefId = "ref_destination_excellence";
+            
+            // 1. On vérifie en mode lecture seule si la grille existe
+            const checkTx = db.transaction(['referentiels'], 'readonly');
+            const checkStore = checkTx.objectStore('referentiels');
+            const request = checkStore.get(defaultRefId);
+            
+            request.onsuccess = function(e) {
+                if (!e.target.result) {
+                    // 2. La grille n'existe pas, on la télécharge
+                    fetch('destination_excellence.json')
+                        .then(response => {
+                            if (!response.ok) throw new Error("Fichier introuvable sur le serveur local");
+                            return response.json();
+                        })
+                        .then(data => {
+                            const defaultRef = {
+                                id: defaultRefId,
+                                name: "Destination d'Excellence - Lieu de visite",
+                                version: "1.0",
+                                isDeletable: false,
+                                sections: data
+                            };
+                            
+                            // 3. LA CORRECTION EST ICI : 
+                            // On ouvre une NOUVELLE transaction car l'ancienne s'est refermée pendant le téléchargement
+                            const writeTx = db.transaction(['referentiels'], 'readwrite');
+                            const writeStore = writeTx.objectStore('referentiels');
+                            
+                            writeStore.put(defaultRef).onsuccess = function() {
+                                console.log("Grille Destination d'Excellence installée via JSON !");
+                                switchView('dashboard');
+                            };
+                        })
+                        .catch(error => {
+                            console.error("Détail de l'erreur dans la console :", error);
+                            alert("Impossible d'installer la grille : " + error.message);
+                        });
+                } else {
+                    // La grille est déjà dans la base, on démarre l'application
+                    switchView('dashboard');
+                }
+            };
+        }
+
+        // Contrôleur de vues (Dashboard vs Formulaire d'audit) - CORRIGÉ
+        function switchView(view) {
+            // 1. AUTO-SAVE 
+            if (currentView === 'audit' && view === 'dashboard' && currentAuditId) {
+                const data = getAuditData(); 
+                if (db) {
+                    const transaction = db.transaction(['audits'], 'readwrite');
+                    const store = transaction.objectStore('audits');
+                    store.get(currentAuditId).onsuccess = function(e) {
+                        const existing = e.target.result;
+                        if (existing && existing.thumbnail) data.thumbnail = existing.thumbnail;
+                        store.put(data).onsuccess = function() {
+                            showToast("Sauvegarde auto réussie");
+                        };
+                    };
+                }
+            }
+
+            // 2. Changement visuel de l'interface
+            currentView = view;
+            const backBtn = document.getElementById('backHomeBtn');
+            const searchCont = document.getElementById('headerSearchContainer');
+            const searchInput = document.getElementById('searchInput'); 
+            
+            if (view === 'dashboard') {
+                if (backBtn) backBtn.style.display = 'none';
+                if (searchCont) searchCont.style.display = 'none';
+                updateHeaderName();
+                loadAndRenderDashboard();
+                
+            } else if (view === 'audit') {
+                if (backBtn) backBtn.style.display = 'flex';
+                if (searchCont) searchCont.style.display = 'block';
+                if (searchInput) searchInput.value = ''; 
+                updateHeaderName();
+                
+            } else if (view === 'grid-manager') {
+                // NOUVELLE VUE : Le gestionnaire de grilles
+                if (backBtn) backBtn.style.display = 'flex';
+                if (searchCont) searchCont.style.display = 'none';
+                const headerSpan = document.getElementById('currentFileName');
+                if (headerSpan) headerSpan.innerText = " - Mes Référentiels";
+                loadAndRenderGridManager(); // On lance le chargement
+                
+            } else if (view === 'grid-builder') {
+                // NOUVELLE VUE : Le futur éditeur
+                if (backBtn) backBtn.style.display = 'flex';
+                if (searchCont) searchCont.style.display = 'none';
+                const headerSpan = document.getElementById('currentFileName');
+                if (headerSpan) headerSpan.innerText = " - Édition de grille";
+                // L'affichage sera géré par la fonction d'édition plus tard
+            }
+        }
+        // Charger les audits depuis IndexedDB et lancer le rendu
+        function loadAndRenderDashboard() {
+            if (!db) return;
+            const transaction = db.transaction(['audits'], 'readonly');
+            const store = transaction.objectStore('audits');
+            const request = store.getAll();
+            
+            request.onsuccess = function(e) {
+                renderDashboard(e.target.result);
+            };
+        }
+
+        // Génération HTML dynamique du Tableau de Bord
+        function renderDashboard(audits) {
+            const container = document.getElementById('app-container');
+            let html = `
+                <div class="dashboard-container">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Mes Audits Territoriaux</h2>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="new-audit-btn" style="background-color: var(--primary);" onclick="switchView('grid-manager')">
+                                <i class="fa-solid fa-list-check"></i> Grilles
+                            </button>
+                            <button class="new-audit-btn" onclick="createNewAuditPrompt()">
+                                <i class="fa-solid fa-plus"></i> Nouveau
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+            `;
+            
+            if (audits.length === 0) {
+                html += `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                        <i class="fa-solid fa-folder-open" style="font-size: 3.5rem; margin-bottom: 16px; color: var(--neutral);"></i>
+                        <p style="font-weight: 600;">Aucun dossier d'audit localisé.</p>
+                        <p style="font-size: 0.85rem; margin-top: 6px;">Appuyez sur "Nouveau" pour démarrer une session.</p>
+                    </div>
+                `;
+            } else {
+                audits.forEach(audit => {
+                    const dateObj = new Date(audit.metadata.date);
+                    const dateFormatted = isNaN(dateObj) ? "Date inconnue" : dateObj.toLocaleDateString('fr-FR', {
+                        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+                    const criteriaCount = audit.results ? audit.results.length : 0;
+                    
+                    const imgHtml = audit.thumbnail 
+                        ? `<img src="${audit.thumbnail}" class="audit-card-img" alt="Miniature">`
+                        : `<i class="fa-solid fa-image" style="color: var(--neutral);"></i>`;
+                    
+                    html += `
+                        <div class="audit-summary-card">
+                            <div class="audit-card-main">
+                                <div class="audit-card-img-container">
+                                    ${imgHtml}
+                                    <label class="thumb-upload-label" title="Ajouter/Modifier la miniature">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <input type="file" accept="image/*" style="display:none;" onchange="handleAuditThumbnail(this, '${audit.id}')">
+                                    </label>
+                                </div>
+                                <div class="audit-card-info">
+                                    <h3 class="audit-card-name" title="${audit.name}">${audit.name}</h3>
+                                    <span class="audit-card-date"><i class="fa-solid fa-calendar-day"></i> ${dateFormatted}</span>
+                                    <span class="audit-card-count"><i class="fa-solid fa-list-check"></i> ${criteriaCount} critère(s) saisi(s)</span>
+                                </div>
+                            </div>
+                            <div class="audit-card-actions">
+                                <button class="card-action-btn btn-delete" onclick="deleteAuditConfirm('${audit.id}', '${audit.name.replace(/'/g, "\\'")}')">
+                                    <i class="fa-solid fa-trash-can"></i> Supprimer
+                                </button>
+                                <button class="card-action-btn" onclick="renameAuditPrompt('${audit.id}', '${audit.name.replace(/'/g, "\\'")}')">
+                                    <i class="fa-solid fa-pen-to-square"></i> Renommer
+                                </button>
+                                <button class="card-action-btn btn-open" onclick="openAudit('${audit.id}')">
+                                    <i class="fa-solid fa-folder-open"></i> Ouvrir
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+        // ==========================================
+        // GESTIONNAIRE DE GRILLES (GRID MANAGER)
+        // ==========================================
+        
+        function loadAndRenderGridManager() {
+            if (!db) return;
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            const store = transaction.objectStore('referentiels');
+            store.getAll().onsuccess = function(e) {
+                renderGridManager(e.target.result);
+            };
+        }
+
+function renderGridManager(grids) {
+            const container = document.getElementById('app-container');
+            let html = `
+                <div class="dashboard-container">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Modèles d'Évaluation</h2>
+                        <div style="display: flex; gap: 8px;">
+                            <label class="new-audit-btn" style="background-color: var(--primary); cursor: pointer;" title="Importer un fichier JSON">
+                                <i class="fa-solid fa-file-import"></i> Importer
+                                <input type="file" accept=".json" style="display: none;" onchange="importGrid(event)">
+                            </label>
+                            <button class="new-audit-btn" style="background-color: var(--success);" onclick="startGridBuilder()">
+                                <i class="fa-solid fa-folder-plus"></i> Créer
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+            `;
+            
+            grids.forEach(grid => {
+                let totalCriteria = 0;
+                if(grid.sections) {
+                    grid.sections.forEach(sec => {
+                        if(sec.subSections) {
+                            sec.subSections.forEach(sub => { if(sub.items) totalCriteria += sub.items.length; });
+                        }
+                    });
+                }
+
+                html += `
+                    <div class="audit-summary-card" style="border-left: 4px solid var(--primary);">
+                        <div class="audit-card-main">
+                            <div class="audit-card-info" style="padding-left: 8px;">
+                                <h3 class="audit-card-name" style="font-size: 1.1rem; margin-bottom: 6px;">${grid.name}</h3>
+                                <span class="audit-card-date"><i class="fa-solid fa-code-branch"></i> Version ${grid.version || '1.0'}</span>
+                                <span class="audit-card-count"><i class="fa-solid fa-list-ol"></i> ${totalCriteria} critères paramétrés</span>
+                            </div>
+                        </div>
+                        <div class="audit-card-actions">
+                            ${grid.isDeletable !== false ? 
+                                `<button class="card-action-btn btn-delete" onclick="deleteGrid('${grid.id}')" title="Supprimer"><i class="fa-solid fa-trash-can"></i></button>` 
+                                : `<button class="card-action-btn" style="opacity: 0.5; cursor: not-allowed;" title="Grille racine verrouillée"><i class="fa-solid fa-lock"></i></button>`
+                            }
+                            <button class="card-action-btn" onclick="duplicateGrid('${grid.id}')" title="Dupliquer"><i class="fa-solid fa-copy"></i></button>
+                            <button class="card-action-btn" onclick="exportGrid('${grid.id}')" title="Télécharger le fichier JSON"><i class="fa-solid fa-download"></i></button>
+                            
+                            <button class="card-action-btn btn-open" onclick="editGrid('${grid.id}')">
+                                <i class="fa-solid fa-pen-ruler"></i> Éditer
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        // Fonctions d'attente pour la suite
+        function deleteGrid(id) {
+            if(confirm("Supprimer ce référentiel ? Les audits existants utilisant cette grille pourraient perdre leur structure de référence.")) {
+                const transaction = db.transaction(['referentiels'], 'readwrite');
+                transaction.objectStore('referentiels').delete(id).onsuccess = function() {
+                    showToast("Grille supprimée");
+                    loadAndRenderGridManager();
+                };
+            }
+        }
+
+        function duplicateGrid(id) {
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            transaction.objectStore('referentiels').get(id).onsuccess = function(e) {
+                const grid = e.target.result;
+                if (grid) {
+                    // Création d'une copie conforme (Deep Copy)
+                    const clonedGrid = JSON.parse(JSON.stringify(grid));
+                    clonedGrid.id = 'ref_' + Date.now(); // On lui donne un nouvel ID unique
+                    clonedGrid.name = grid.name + " (Copie)";
+                    clonedGrid.isDeletable = true; // La copie, elle, peut être supprimée !
+                    clonedGrid.version = new Date().toLocaleDateString('fr-FR');
+                    
+                    const writeTx = db.transaction(['referentiels'], 'readwrite');
+                    writeTx.objectStore('referentiels').put(clonedGrid).onsuccess = function() {
+                        showToast("Grille dupliquée avec succès !");
+                        loadAndRenderGridManager(); // Rafraîchit l'affichage
+                    };
+                }
+            };
+        }
+
+        function exportGrid(id) {
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            transaction.objectStore('referentiels').get(id).onsuccess = function(e) {
+                const grid = e.target.result;
+                if (grid) {
+                    // On formate proprement le JSON avec une indentation de 2 espaces
+                    const dataStr = JSON.stringify(grid, null, 2);
+                    const blob = new Blob([dataStr], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    
+                    const a = document.createElement('a');
+                    a.href = url;
+                    // On crée un nom de fichier propre (sans accents ni caractères spéciaux)
+                    a.download = `Grille_${grid.name.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.json`;
+                    
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showToast("Fichier JSON exporté !");
+                }
+            };
+        }
+
+        function importGrid(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedGrid = JSON.parse(e.target.result);
+                    
+                    // Sécurité : on vérifie que le fichier contient bien une architecture de grille
+                    if (!importedGrid.sections || !Array.isArray(importedGrid.sections)) {
+                        throw new Error("Le fichier ne contient pas de structure d'audit valide.");
+                    }
+
+                    // On lui génère un nouvel ID pour ne pas écraser tes grilles existantes
+                    importedGrid.id = 'ref_' + Date.now();
+                    importedGrid.name = importedGrid.name ? importedGrid.name + " (Importée)" : "Grille Importée";
+                    importedGrid.isDeletable = true;
+                    
+                    const transaction = db.transaction(['referentiels'], 'readwrite');
+                    transaction.objectStore('referentiels').put(importedGrid).onsuccess = function() {
+                        showToast("Grille importée avec succès !");
+                        loadAndRenderGridManager(); // On rafraîchit la page pour la voir apparaître
+                    };
+                } catch (error) {
+                    console.error("Erreur d'import :", error);
+                    alert("Erreur lors de l'importation : " + error.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // On réinitialise l'input pour pouvoir réimporter un autre fichier ensuite
+        }
+        // ==========================================
+        // GESTION DU PROFIL UTILISATEUR
+        // ==========================================
+        function loadProfile() {
+            const firstName = localStorage.getItem('auditorFirstName') || 'Karim';
+            const lastName = localStorage.getItem('auditorLastName') || 'SADHA';
+            const fullName = `${firstName} ${lastName}`;
+            
+            // Mise à jour de l'affichage en haut à droite
+            document.querySelectorAll('.auditor-badge').forEach(badge => {
+                badge.innerHTML = `<i class="fa-solid fa-user-shield"></i> ${fullName}`;
+            });
+            return fullName;
+        }
+
+        function openProfileModal() {
+            toggleMenu();
+            document.getElementById('profileFirstName').value = localStorage.getItem('auditorFirstName') || '';
+            document.getElementById('profileLastName').value = localStorage.getItem('auditorLastName') || '';
+            document.getElementById('profileModal').classList.add('active');
+        }
+
+        function closeProfileModal() { document.getElementById('profileModal').classList.remove('active'); }
+
+        function saveProfile() {
+            const first = document.getElementById('profileFirstName').value.trim();
+            const last = document.getElementById('profileLastName').value.trim();
+            if(first || last) {
+                localStorage.setItem('auditorFirstName', first);
+                localStorage.setItem('auditorLastName', last);
+            }
+            loadProfile();
+            closeProfileModal();
+            showToast("Profil enregistré !");
+        }
+
+        // ==========================================
+        // ACTIONS DU DASHBOARD (Création & Ouverture)
+        // ==========================================
+        function createNewAuditPrompt() {
+            document.getElementById('newAuditName').value = '';
+            document.getElementById('newAuditAuditor').value = loadProfile(); 
+            document.getElementById('newAuditCover').value = '';
+            
+            // NOUVEAU : Remplir dynamiquement la liste déroulante des grilles
+            const gridSelect = document.getElementById('newAuditGrid');
+            gridSelect.innerHTML = '<option value="">Chargement...</option>';
+            
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            const store = transaction.objectStore('referentiels');
+            store.getAll().onsuccess = function(e) {
+                const grids = e.target.result;
+                gridSelect.innerHTML = '';
+                grids.forEach(grid => {
+                    gridSelect.innerHTML += `<option value="${grid.id}">${grid.name}</option>`;
+                });
+            };
+
+            document.getElementById('newAuditModal').classList.add('active');
+        }
+
+        function closeNewAuditModal() { document.getElementById('newAuditModal').classList.remove('active'); }
+
+        function submitNewAudit() {
+            const name = document.getElementById('newAuditName').value.trim();
+            if (!name) { alert("Le nom de l'établissement est requis."); return; }
+            
+            const selectedGridId = document.getElementById('newAuditGrid').value;
+            const selectedGridName = document.getElementById('newAuditGrid').options[document.getElementById('newAuditGrid').selectedIndex].text;
+            
+            currentAuditId = Date.now().toString();
+            currentAuditName = name;
+            
+            currentAuditMetadata = {
+                auditor: document.getElementById('newAuditAuditor').value,
+                date: new Date().toISOString(),
+                referentiel: selectedGridName,
+                referentielId: selectedGridId // On mémorise quelle grille a été choisie !
+            };
+
+            const coverInput = document.getElementById('newAuditCover');
+            
+            const finalizeCreation = (coverBase64) => {
+                currentAuditThumbnail = coverBase64 || null;
+                
+                const newAudit = getAuditData();
+                const transaction = db.transaction(['audits'], 'readwrite');
+                const store = transaction.objectStore('audits');
+                
+                store.put(newAudit).onsuccess = function() {
+                    closeNewAuditModal();
+                    // On charge la grille sélectionnée avant de basculer la vue
+                    loadGridAndRender(selectedGridId, function() {
+                        switchView('audit');
+                    });
+                };
+            };
+
+            // Lecture de la photo de couverture si elle a été fournie
+            if (coverInput.files && coverInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { finalizeCreation(e.target.result); };
+                reader.readAsDataURL(coverInput.files[0]);
+            } else {
+                finalizeCreation(null);
+            }
+        }
+        // : Charge la grille depuis la base puis génère l'affichage
+        function loadGridAndRender(gridId, callback) {
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            const store = transaction.objectStore('referentiels');
+            
+            store.get(gridId).onsuccess = function(e) {
+                if (e.target.result) {
+                    activeReferentiel = e.target.result;
+                    generateHTML(); 
+                    if (callback) callback();
+                } else {
+                    alert("Erreur : La grille d'évaluation utilisée pour créer cet audit n'est pas installée sur cet appareil.\n\nAstuce : Allez dans le gestionnaire de grilles de votre PC, exportez la grille correspondante au format JSON, et importez-la sur ce smartphone.");
+                }
+            };
+        }
+        function openAudit(id) {
+            const transaction = db.transaction(['audits'], 'readonly');
+            const store = transaction.objectStore('audits');
+            
+            store.get(id).onsuccess = function(e) {
+                const audit = e.target.result;
+                if (audit) {
+                    currentAuditId = audit.id;
+                    currentAuditName = audit.name;
+                    currentAuditMetadata = audit.metadata || null;
+                    currentAuditThumbnail = audit.thumbnail || null;
+                    
+                    // On récupère l'ID de la grille associée (ou celle par défaut pour les anciens audits)
+                    const gridId = (audit.metadata && audit.metadata.referentielId) ? audit.metadata.referentielId : "ref_destination_excellence";
+                    
+                    // On charge la grille, on génère le HTML, PUIS on bascule la vue et on restaure les données
+                    loadGridAndRender(gridId, function() {
+                        switchView('audit');
+                        restoreAuditFromData(audit);
+                    });
+                }
+            };
+        }
+
+        // ==========================================
+        // EXTRACTION DES DONNÉES (Mise à jour)
+        // ==========================================
+        function getAuditData() {
+            const reportData = {
+                id: currentAuditId,
+                name: currentAuditName,
+                // On utilise la mémoire figée à la création
+                metadata: currentAuditMetadata || {
+                    auditor: loadProfile(),
+                    date: new Date().toISOString(),
+                    referentiel: "Destination d'Excellence - Lieu de visite"
+                },
+                thumbnail: currentAuditThumbnail || null,
+                results: []
+            };
+
+            document.querySelectorAll('.criterion-card').forEach(card => {
+                const critId = card.getAttribute('data-crit-id');
+                const activeButton = card.querySelector('.rating-btn.active');
+                const observation = card.querySelector('.observation-area').value;
+                const hasAudio = card.querySelector('.audio-btn').getAttribute('data-has-audio') === 'true';
+                const hasPhoto = card.querySelector('.photo-btn').getAttribute('data-has-photo') === 'true';
+
+                const photosArray = [];
+                if (hasPhoto) {
+                    card.querySelectorAll('.thumbnails-container .thumbnail-img').forEach(img => {
+                        const base64 = img.getAttribute('data-base64');
+                        const gps = img.getAttribute('data-gps'); 
+                        const origin = img.getAttribute('data-origin') || 'gallery'; // Lecture de l'origine
+                        const annotation = img.getAttribute('data-annotation');
+                        if (base64) photosArray.push({ data: base64, annotation: annotation || null, gps: gps || null, origin: origin });
+                    });
+                }
+
+                let audioData = null;
+                if (hasAudio) {
+                    const audioEl = card.querySelector('.audio-container audio');
+                    if (audioEl) audioData = audioEl.getAttribute('data-base64');
+                }
+
+                if (activeButton || observation.trim() !== "" || hasAudio || hasPhoto) {
+                    reportData.results.push({
+                        criterion_id: critId,
+                        rating: activeButton ? activeButton.getAttribute('data-val') : null,
+                        comment: observation.trim(),
+                        media: { audio_attached: hasAudio, photo_attached: hasPhoto, photos: photosArray, audio_data: audioData }
+                    });
+                }
+            });
+            return reportData;
+        }
+            function renameAuditPrompt(id, oldName) {
+            const newName = prompt(`Modifier le nom de l'établissement "${oldName}" par :`, oldName);
+            if (newName === null) return;
+            const finalName = newName.trim();
+            if (!finalName) return;
+            
+            const transaction = db.transaction(['audits'], 'readwrite');
+            const store = transaction.objectStore('audits');
+            const request = store.get(id);
+            
+            request.onsuccess = function(e) {
+                const audit = e.target.result;
+                if (audit) {
+                    audit.name = finalName;
+                    store.put(audit).onsuccess = function() {
+                        if (currentAuditId === id) {
+                            currentAuditName = finalName;
+                            updateHeaderName();
+                        }
+                        loadAndRenderDashboard();
+                    };
+                }
+            };
+        }
+
+        function deleteAuditConfirm(id, name) {
+            if (!confirm(`Supprimer définitivement l'ensemble des données d'évaluation pour "${name}" ?`)) return;
+            
+            const transaction = db.transaction(['audits'], 'readwrite');
+            const store = transaction.objectStore('audits');
+            
+            store.delete(id).onsuccess = function() {
+                if (currentAuditId === id) {
+                    currentAuditId = "";
+                    currentAuditName = "";
+                    resetForm();
+                }
+                loadAndRenderDashboard();
+            };
+        }
+
+        // Traitement de la miniature d'illustration de la carte d'audit
+        function handleAuditThumbnail(input, id) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64 = e.target.result;
+                    const transaction = db.transaction(['audits'], 'readwrite');
+                    const store = transaction.objectStore('audits');
+                    const request = store.get(id);
+                    
+                    request.onsuccess = function(ev) {
+                        const audit = ev.target.result;
+                        if (audit) {
+                            audit.thumbnail = base64;
+                            store.put(audit).onsuccess = function() {
+                                loadAndRenderDashboard();
+                            };
+                        }
+                    };
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        // Réinjection structurelle dans le formulaire
+        function restoreAuditFromData(importedData) {
+            const results = importedData.results;
+            if (!results || !Array.isArray(results)) return;
+
+            results.forEach(item => {
+                const card = document.querySelector(`.criterion-card[data-crit-id="${item.criterion_id}"]`);
+                if (card) {
+                    if (item.rating) {
+                        const btn = card.querySelector(`.rating-btn[data-val="${item.rating}"]`);
+                        if (btn) selectRating(btn);
+                    }
+                    if (item.comment) {
+                        card.querySelector('.observation-area').value = item.comment;
+                    }
+                    if (item.media) {
+                        if (item.media.audio_attached && item.media.audio_data) {
+                            const audioContainer = card.querySelector('.audio-container');
+                            const audioBtn = card.querySelector('.audio-btn');
+                            const audioTextSpan = audioBtn.querySelector('.btn-text');
+                            
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'audio-wrapper';
+                            
+                            const audioEl = document.createElement('audio');
+                            audioEl.controls = true;
+                            audioEl.src = item.media.audio_data;
+                            audioEl.setAttribute('data-base64', item.media.audio_data);
+                            
+                            const deleteBtn = document.createElement('button');
+                            deleteBtn.className = 'delete-audio-btn';
+                            deleteBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                            
+                            deleteBtn.onclick = function() {
+                                wrapper.remove();
+                                audioBtn.classList.remove('has-media');
+                                audioBtn.setAttribute('data-has-audio', 'false');
+                                audioTextSpan.innerText = "Audio";
+                            };
+                            
+                            wrapper.appendChild(audioEl);
+                            wrapper.appendChild(deleteBtn);
+                            audioContainer.appendChild(wrapper);
+                            
+                            audioBtn.classList.add('has-media');
+                            audioBtn.setAttribute('data-has-audio', 'true');
+                            audioTextSpan.innerText = "Note vocale";
+                        }
+                        
+                        if (item.media.photos && Array.isArray(item.media.photos)) {
+                            const container = card.querySelector('.thumbnails-container');
+                        // ... dans restoreAuditFromData, à l'intérieur de la boucle des photos ...
+                        item.media.photos.forEach(photoObj => {
+                            const base64Data = typeof photoObj === 'string' ? photoObj : photoObj.data;
+                            const gpsData = typeof photoObj === 'string' ? null : photoObj.gps;
+                            const originData = typeof photoObj === 'string' ? 'gallery' : (photoObj.origin || 'gallery');
+                            
+                            // NOUVEAU : On récupère l'annotation si elle existe dans le fichier JSON
+                            const annotationData = photoObj.annotation || null; 
+                            
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'thumbnail-wrapper';
+                            
+                            const img = document.createElement('img');
+                            img.src = base64Data;
+                            img.className = 'thumbnail-img';
+                            img.setAttribute('data-base64', base64Data); 
+                            img.setAttribute('data-origin', originData);
+                            
+                            // Attribution du GPS
+                            if (gpsData) img.setAttribute('data-gps', gpsData);
+                            
+                            // --- LIGNE CLÉ À AJOUTER ---
+                            // Si une annotation existe pour cette photo, on l'attache à l'image
+                            if (annotationData) {
+                                img.setAttribute('data-annotation', annotationData);
+                            }
+                            
+                            img.onclick = function() { openPhotoModal(this); };
+                            
+                            // ... reste du code pour le bouton de suppression et l'ajout au container ...
+                            const deleteBtn = document.createElement('button');
+                            deleteBtn.className = 'delete-thumb-btn';
+                            deleteBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                            
+                            deleteBtn.onclick = function() {
+                                if (confirm("Supprimer cette photo ?")) {
+                                    wrapper.remove();
+                                    updatePhotoState(card);
+                                }
+                            };
+                            wrapper.appendChild(img);
+                            wrapper.appendChild(deleteBtn);
+                            container.appendChild(wrapper);
+                        });
+                            updatePhotoState(card);
+                        }
+                    }
+                }
+            });
+        }
+
+        // SAUVEGARDE ET EXPORTATION GLOBALE
+        function saveCurrentAudit() {
+            if (currentView !== 'audit') { alert("Veuillez d'abord ouvrir un dossier d'audit."); return; }
+            if (!db) return;
+            
+            // Si l'audit n'a pas d'image, on tente de récupérer la première image existante de la base
+            const data = getAuditData();
+            
+            const transaction = db.transaction(['audits'], 'readwrite');
+            const store = transaction.objectStore('audits');
+            
+            store.get(currentAuditId).onsuccess = function(e) {
+                const existing = e.target.result;
+                if (existing && existing.thumbnail) {
+                    data.thumbnail = existing.thumbnail; // Conserve l'illustration de la carte
+                }
+                
+                store.put(data).onsuccess = function() {
+                    alert(`L'audit de "${currentAuditName}" a été enregistré localement.`);
+                    toggleMenu();
+                };
+            };
+        }
+        async function closeAndExport() {
+            if (currentView !== 'audit') { alert("Veuillez d'abord ouvrir un dossier d'audit."); return; }
+            toggleMenu(); 
+            showToast("Préparation de l'archive ZIP en cours...");
+
+            const data = getAuditData();
+            const exportData = JSON.parse(JSON.stringify(data)); 
+            const zip = new JSZip();
+            const photoFolder = zip.folder("photos");
+            const audioFolder = zip.folder("audios");
+
+            // Moteur de fusion asynchrone pour générer l'image finale
+            const mergeImagesAsync = (base, overlay) => {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        const anno = new Image();
+                        anno.onload = () => {
+                            ctx.drawImage(anno, 0, 0);
+                            resolve(canvas.toDataURL('image/jpeg', 0.85)); // L'image fusionnée
+                        };
+                        anno.src = overlay;
+                    };
+                    img.src = base;
+                });
+            };
+
+            // Boucle asynchrone sur toutes les données
+            for (const item of exportData.results) {
+                if (item.media) {
+                    if (item.media.photos && item.media.photos.length > 0) {
+                        const newPhotoPaths = [];
+                        for (let index = 0; index < item.media.photos.length; index++) {
+                            const photoObj = item.media.photos[index];
+                            const base64Str = typeof photoObj === 'string' ? photoObj : photoObj.data;
+                            const annotationStr = photoObj.annotation; // Le fameux calque !
+
+                            let finalBase64 = base64Str;
+
+                            // S'il y a un calque, on déclenche l'usine de fusion !
+                            if (annotationStr) {
+                                finalBase64 = await mergeImagesAsync(base64Str, annotationStr);
+                            }
+
+                            const base64Data = finalBase64.split(',')[1]; 
+                            const fileName = `critere_${item.criterion_id}_photo_${index + 1}.jpg`;
+                            
+                            photoFolder.file(fileName, base64Data, {base64: true});
+                            newPhotoPaths.push({ path: `photos/${fileName}`, gps: photoObj.gps || null, origin: photoObj.origin || 'gallery' });
+                        }
+                        item.media.photos = newPhotoPaths; 
+                    }
+
+                    if (item.media.audio_attached && item.media.audio_data) {
+                        const audioBase64 = item.media.audio_data;
+                        const base64Data = audioBase64.split(',')[1];
+                        let ext = "webm";
+                        if (audioBase64.includes("audio/mp4")) ext = "mp4";
+                        else if (audioBase64.includes("audio/mp3") || audioBase64.includes("audio/mpeg")) ext = "mp3";
+                        
+                        const fileName = `critere_${item.criterion_id}_audio.${ext}`;
+                        audioFolder.file(fileName, base64Data, {base64: true});
+                        item.media.audio_data = `audios/${fileName}`;
+                    }
+                }
+            }
+
+            if (exportData.thumbnail) {
+                const base64Data = exportData.thumbnail.split(',')[1];
+                zip.file("miniature_audit.jpg", base64Data, {base64: true});
+                exportData.thumbnail = "miniature_audit.jpg";
+            }
+
+            zip.file("donnees_audit.json", JSON.stringify(exportData, null, 2));
+
+            zip.generateAsync({type:"blob"}).then(function(content) {
+                const url = URL.createObjectURL(content);
+                const downloadLink = document.createElement('a');
+                downloadLink.href = url;
+                downloadLink.download = `Audit_${exportData.name.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_${new Date().toISOString().slice(0,10)}.zip`;
+                
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                URL.revokeObjectURL(url);
+                showToast("Exportation terminée !");
+            });
+        }
+
+// IMPORTATION D'UN DOSSIER ZIP OU JSON
+        async function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            showToast("Analyse et extraction du fichier...");
+
+            try {
+                let importedData = null;
+
+                // CAS 1 : C'est un nouveau fichier ZIP
+                if (file.name.endsWith('.zip')) {
+                    const zip = await JSZip.loadAsync(file);
+                    
+                    // 1. Lire le fichier texte des données
+                    const jsonFile = zip.file("donnees_audit.json");
+                    if (!jsonFile) throw new Error("Fichier donnees_audit.json introuvable dans le ZIP.");
+                    const jsonText = await jsonFile.async("string");
+                    importedData = JSON.parse(jsonText);
+
+                    // 2. Restaurer la miniature de couverture si elle existe
+                    if (importedData.thumbnail && importedData.thumbnail.endsWith('.jpg')) {
+                        const thumbFile = zip.file(importedData.thumbnail);
+                        if (thumbFile) {
+                            const base64 = await thumbFile.async("base64");
+                            importedData.thumbnail = `data:image/jpeg;base64,${base64}`;
+                        }
+                    }
+
+                    // 3. Restaurer toutes les photos et les notes vocales
+                    if (importedData.results) {
+                        for (let item of importedData.results) {
+                            if (item.media) {
+                                // Reconstruire les photos
+                                if (item.media.photos && Array.isArray(item.media.photos)) {
+                                    const restoredPhotos = [];
+                                    for (let photoItem of item.media.photos) {
+                                        // Détection intelligente : est-ce une chaîne de texte (vieux format) ou un objet (nouveau format) ?
+                                        const pathString = typeof photoItem === 'string' ? photoItem : photoItem.path;
+                                        const gpsString = typeof photoItem === 'string' ? null : photoItem.gps;
+                                        const originString = typeof photoItem === 'string' ? 'gallery' : (photoItem.origin || 'gallery');
+
+                                        // Si on trouve un chemin vers le dossier zip "photos/"
+                                        if (pathString && pathString.startsWith('photos/')) {
+                                            const photoFile = zip.file(pathString);
+                                            if (photoFile) {
+                                                const base64 = await photoFile.async("base64");
+                                                // On reconstruit un Objet parfait pour l'application
+                                                restoredPhotos.push({
+                                                    data: `data:image/jpeg;base64,${base64}`,
+                                                    gps: gpsString,
+                                                    origin: originString
+                                                });
+                                            }
+                                        } else {
+                                            // Si c'est déjà une image en base64 (cas d'un très vieil export)
+                                            restoredPhotos.push(photoItem);
+                                        }
+                                    }
+                                    item.media.photos = restoredPhotos;
+                                }
+                                // Reconstruire les audios
+                                if (item.media.audio_attached && item.media.audio_data && item.media.audio_data.startsWith('audios/')) {
+                                    const audioFile = zip.file(item.media.audio_data);
+                                    if (audioFile) {
+                                        const base64 = await audioFile.async("base64");
+                                        let mime = "audio/webm";
+                                        if (item.media.audio_data.endsWith('.mp4')) mime = "audio/mp4";
+                                        else if (item.media.audio_data.endsWith('.mp3')) mime = "audio/mp3";
+                                        
+                                        item.media.audio_data = `data:${mime};base64,${base64}`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } 
+                // CAS 2 : C'est un ancien fichier JSON
+                else if (file.name.endsWith('.json')) {
+                    const text = await file.text();
+                    importedData = JSON.parse(text);
+                } else {
+                    throw new Error("Format non supporté. Veuillez importer un .zip ou un .json");
+                }
+
+                // --- INJECTION DANS L'APPLICATION ---
+                currentAuditId = importedData.id || Date.now().toString();
+                currentAuditName = importedData.name || "Audit Importé";
+                
+                // On met à jour les données globales en mémoire
+                currentAuditMetadata = importedData.metadata || null; 
+                currentAuditThumbnail = importedData.thumbnail || null; 
+
+                // Sauvegarde directe dans la base de ocale
+                if (db) {
+                    const transaction = db.transaction(['audits'], 'readwrite');
+                    const store = transaction.objectStore('audits');
+                    importedData.id = currentAuditId;
+                    importedData.name = currentAuditName;
+                    store.put(importedData);
+                }
+
+                // Ouverture du formulaire : ON CHARGE LA GRILLE EN PREMIER
+                const gridId = (importedData.metadata && importedData.metadata.referentielId) ? importedData.metadata.referentielId : "ref_destination_excellence";
+                
+                loadGridAndRender(gridId, function() {
+                    switchView('audit');
+                    restoreAuditFromData(importedData);
+                    showToast("Audit chargé avec succès !");
+                    toggleMenu();
+                });
+
+            } catch (error) {
+                console.error("Erreur d'import :", error);
+                alert("Erreur lors de l'importation : " + error.message);
+            }
+
+            event.target.value = ''; // Réinitialiser le bouton
+        }
+// Fonction pour afficher une notification éphémère (Toast)
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> ${message}`;
+            container.appendChild(toast);
+            
+            // Animation d'entrée
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Disparition et nettoyage après 2.5 secondes
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300); 
+            }, 2500);
+        }
+        // ==========================================
+        // UTILITAIRES MENU & MODALS
+        // ==========================================
+        function toggleMenu() {
+            const sideMenu = document.getElementById('sideMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            if (sideMenu && menuOverlay) {
+                sideMenu.classList.toggle('active');
+                menuOverlay.classList.toggle('active');
+            }
+        }
+
+// ==========================================
+        // UTILITAIRES MENU & MODALS (AVEC GPS MANUEL)
+        // ==========================================
+        let currentModalImgElement = null; // Mémorise la photo qu'on est en train de regarder
+
+        function startCropFromModal() {
+            if (!currentModalImgElement) return;
+            
+            // On indique au rogneur quelle image de la page il doit mettre à jour à la fin
+            currentCropContext = { imgElement: currentModalImgElement };
+            
+            const base64 = currentModalImgElement.getAttribute('data-base64');
+            
+            // On ferme la vue plein écran et on ouvre l'éditeur
+            closePhotoModal();
+            openCropModal(base64);
+        }
+
+        function openPhotoModal(imgElement) {
+            const modal = document.getElementById('photoModal');
+            const img = document.getElementById('photoModalImg');
+            const gpsBox = document.getElementById('gpsInfoBox');
+            // Retire la classe 'active-editing-thumb' de toutes les images
+            document.querySelectorAll('.thumbnail-wrapper img').forEach(img => img.classList.remove('active-editing-thumb'));
+            // Ajoute la classe à l'image cliquée (via 'event.target')
+            if(event && event.target) event.target.classList.add('active-editing-thumb');
+            // On mémorise l'élément cliqué et on l'affiche
+            currentModalImgElement = imgElement;
+            img.src = imgElement.getAttribute('data-base64') || imgElement.src;
+            
+            gpsBox.style.display = 'none'; // La bulle est fermée par défaut
+            modal.classList.add('active');
+        }
+
+        function closePhotoModal(event) {
+            currentZoom = 1;
+            applyZoom();
+            const modal = document.getElementById('photoModal');
+            if (!event || event.target === modal) {
+                modal.classList.remove('active');
+                setTimeout(() => { document.getElementById('photoModalImg').src = ''; }, 200);
+            }
+        }
+
+        function toggleGpsInfo() {
+            const gpsBox = document.getElementById('gpsInfoBox');
+            const gpsText = document.getElementById('gpsCoordinatesText');
+            
+            // Si la bulle est déjà ouverte, on la ferme
+            if (gpsBox.style.display === 'flex') {
+                gpsBox.style.display = 'none';
+                return;
+            }
+
+            // On regarde si la photo possède déjà des coordonnées GPS mémorisées
+            const existingGps = currentModalImgElement.getAttribute('data-gps');
+
+            if (existingGps) {
+                // Si oui, on les affiche direct
+                gpsText.innerText = existingGps;
+                gpsBox.style.display = 'flex';
+            } else {
+                // SI NON : C'EST ICI QU'ON DÉCLENCHE LA RECHERCHE SÉCURISÉE !
+                gpsText.innerText = "Recherche en cours...";
+                gpsBox.style.display = 'flex';
+
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const newGps = `${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`;
+                            gpsText.innerText = newGps;
+                            // On grave le GPS dans l'image de manière invisible
+                            currentModalImgElement.setAttribute('data-gps', newGps);
+                            showToast("Position capturée pour cette photo !");
+                        },
+                        (error) => {
+                            gpsText.innerText = "Erreur ou accès refusé";
+                        },
+                        { enableHighAccuracy: true, timeout: 10000 }
+                    );
+                } else {
+                    gpsText.innerText = "GPS non supporté par l'appareil";
+                }
+            }
+        }
+
+        function copyGps() {
+            const gpsToCopy = currentModalImgElement.getAttribute('data-gps');
+            if(gpsToCopy) {
+                navigator.clipboard.writeText(gpsToCopy).then(() => {
+                    showToast("Coordonnées copiées !");
+                    document.getElementById('gpsInfoBox').style.display = 'none';
+                });
+            }
+        }
+
+        // ==========================================
+        // MOTEUR D'ANNOTATION DE PHOTOS (CANVAS)
+        // ==========================================
+        let drawCtx = null;
+        let isDrawing = false;
+        let drawHistory = [];
+        let currentDrawColor = '#EF4444'; 
+        let currentDrawTool = 'freehand'; // NOUVEAU : freehand, ellipse, arrow
+        let drawStartX = 0;
+        let drawStartY = 0;
+        let savedImageData = null; // Mémorise l'état avant de tracer une forme géométrique
+        
+        // --- 1. Initialisation Non-Destructive ---
+        function startAnnotation() {
+            const img = document.getElementById('photoModalImg');
+            const canvas = document.getElementById('annotationCanvas');
+            
+            document.getElementById('photoToolbarStandard').style.display = 'none';
+            document.getElementById('photoToolbarDraw').style.display = 'flex';
+            
+            // 1. On affiche l'image originale vierge en fond
+            const originalBase64 = currentModalImgElement.getAttribute('data-base64');
+            img.src = originalBase64;
+            
+            const tempImg = new Image();
+            tempImg.onload = function() {
+                canvas.width = tempImg.naturalWidth;
+                canvas.height = tempImg.naturalHeight;
+                drawCtx = canvas.getContext('2d', { willReadFrequently: true });
+                
+                // On s'assure que le calque est bien vide et transparent !
+                drawCtx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                drawCtx.lineJoin = 'round';
+                drawCtx.lineCap = 'round';
+                drawCtx.lineWidth = Math.max(5, canvas.width / 150); 
+                drawCtx.strokeStyle = currentDrawColor;
+                
+                drawHistory = [];
+                
+                // 2. Si un calque existait déjà, on le recharge sur la vitre !
+                const existingAnnotation = currentModalImgElement.getAttribute('data-annotation');
+                if (existingAnnotation) {
+                    const annoImg = new Image();
+                    annoImg.onload = function() {
+                        drawCtx.drawImage(annoImg, 0, 0);
+                        saveDrawState();
+                    };
+                    annoImg.src = existingAnnotation;
+                } else {
+                    saveDrawState();
+                }
+                
+                // On affiche le calque par dessus l'image
+                canvas.style.display = 'block';
+            };
+            tempImg.src = originalBase64;
+            
+            // Écouteurs tactiles et souris...
+            canvas.addEventListener('touchstart', handleDrawStart, {passive: false});
+            canvas.addEventListener('touchmove', handleDrawMove, {passive: false});
+            canvas.addEventListener('touchend', handleDrawEnd);
+            canvas.addEventListener('mousedown', handleDrawStart);
+            canvas.addEventListener('mousemove', handleDrawMove);
+            canvas.addEventListener('mouseup', handleDrawEnd);
+            canvas.addEventListener('mouseout', handleDrawEnd);
+        }
+
+        // --- Sauvegarde & Annulation Non-Destructives ---
+        function cancelAnnotation() {
+            currentZoom = 1; applyZoom();
+            document.getElementById('photoToolbarDraw').style.display = 'none';
+            document.getElementById('photoToolbarStandard').style.display = 'flex';
+            document.getElementById('annotationCanvas').style.display = 'none';
+            
+            // On remet la miniature fusionnée pour l'affichage
+            const activeThumbnail = document.querySelector('.thumbnail-wrapper img.active-editing-thumb');
+            if(activeThumbnail) document.getElementById('photoModalImg').src = activeThumbnail.src;
+        }
+
+        function saveAnnotation() {
+            const canvas = document.getElementById('annotationCanvas');
+            const img = document.getElementById('photoModalImg');
+            
+            // 1. Sauvegarde du calque transparent (PNG obligatoire pour la transparence)
+            const annotationBase64 = canvas.toDataURL('image/png'); 
+            
+            // 2. Fusion temporaire pour avoir un bel affichage visuel sur la miniature
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width; tempCanvas.height = canvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            tempCtx.drawImage(canvas, 0, 0, canvas.width, canvas.height);
+            const mergedBase64 = tempCanvas.toDataURL('image/jpeg', 0.85); 
+            
+            // 3. Mise à jour des mémoires
+            const activeThumbnail = document.querySelector('.thumbnail-wrapper img.active-editing-thumb');
+            if(activeThumbnail) {
+                activeThumbnail.src = mergedBase64; // Visuel
+                activeThumbnail.setAttribute('data-annotation', annotationBase64); // Stockage du calque !
+                // Le data-base64 d'origine reste parfaitement intact !
+            }
+            
+            cancelAnnotation();
+            showToast("Calque sauvegardé (Modifiable à tout moment) !");
+        }
+
+        // --- 2. Logique de dessin en temps réel ---
+        function setDrawTool(tool, btnElement) {
+            currentDrawTool = tool;
+            document.querySelectorAll('.draw-tool-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        function getDrawPos(e) {
+            const canvas = document.getElementById('annotationCanvas');
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+            
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            }
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function handleDrawStart(e) {
+            if (e.touches && e.touches.length > 1) return; // Bloque le dessin si on utilise 2 doigts (zoom)
+            e.preventDefault();
+            isDrawing = true;
+            const pos = getDrawPos(e);
+            drawStartX = pos.x;
+            drawStartY = pos.y;
+            
+            // On capture l'image actuelle de la photo pour pouvoir faire l'effet "élastique"
+            const canvas = document.getElementById('annotationCanvas');
+            savedImageData = drawCtx.getImageData(0, 0, canvas.width, canvas.height);
+
+            if (currentDrawTool === 'freehand') {
+                drawCtx.beginPath();
+                drawCtx.moveTo(pos.x, pos.y);
+            }
+        }
+
+        function handleDrawMove(e) {
+            if (e.touches && e.touches.length > 1) return; // Bloque le dessin si on utilise 2 doigts (zoom)
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getDrawPos(e);
+            
+            if (currentDrawTool === 'freehand') {
+                drawCtx.lineTo(pos.x, pos.y);
+                drawCtx.stroke();
+            } else {
+                // Pour les formes, on restaure d'abord l'image vierge avant de redessiner
+                drawCtx.putImageData(savedImageData, 0, 0);
+                drawCtx.beginPath();
+                
+                if (currentDrawTool === 'ellipse') {
+                    // Calcul du rayon et du centre dynamique
+                    const radiusX = Math.abs(pos.x - drawStartX) / 2;
+                    const radiusY = Math.abs(pos.y - drawStartY) / 2;
+                    const centerX = drawStartX + (pos.x - drawStartX) / 2;
+                    const centerY = drawStartY + (pos.y - drawStartY) / 2;
+                    
+                    drawCtx.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, 2 * Math.PI);
+                    drawCtx.stroke();
+                    
+                } else if (currentDrawTool === 'arrow') {
+                    // Tracé de la ligne principale
+                    drawCtx.moveTo(drawStartX, drawStartY);
+                    drawCtx.lineTo(pos.x, pos.y);
+                    
+                    // Calcul et tracé de la pointe de la flèche
+                    const angle = Math.atan2(pos.y - drawStartY, pos.x - drawStartX);
+                    const headLen = drawCtx.lineWidth * 5; 
+                    drawCtx.lineTo(pos.x - headLen * Math.cos(angle - Math.PI / 6), pos.y - headLen * Math.sin(angle - Math.PI / 6));
+                    drawCtx.moveTo(pos.x, pos.y);
+                    drawCtx.lineTo(pos.x - headLen * Math.cos(angle + Math.PI / 6), pos.y - headLen * Math.sin(angle + Math.PI / 6));
+                    drawCtx.stroke();
+                }
+            }
+        }
+
+        function handleDrawEnd(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            isDrawing = false;
+            
+            if (currentDrawTool === 'freehand') {
+                drawCtx.closePath();
+            }
+            saveDrawState();
+        }
+
+        // --- 3. Outils (Couleurs, Undo, Sauvegarde) ---
+        function setDrawColor(color, btnElement) {
+            currentDrawColor = color;
+            drawCtx.strokeStyle = currentDrawColor;
+            document.querySelectorAll('.draw-color-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+let redoHistory = []; // NOUVEAU : Le tiroir pour stocker les actions annulées
+
+        function saveDrawState() {
+            if (drawHistory.length > 10) drawHistory.shift(); 
+            drawHistory.push(document.getElementById('annotationCanvas').toDataURL());
+            redoHistory = []; // NOUVEAU : Si on dessine, on vide le futur (redo)
+        }
+
+        function undoDraw() {
+            if (drawHistory.length > 1) {
+                const popped = drawHistory.pop(); 
+                redoHistory.push(popped); // On met de côté pour le Ctrl+Y
+                
+                const previousState = drawHistory[drawHistory.length - 1];
+                const img = new Image();
+                img.onload = function() {
+                    drawCtx.clearRect(0, 0, drawCtx.canvas.width, drawCtx.canvas.height);
+                    drawCtx.drawImage(img, 0, 0);
+                };
+                img.src = previousState;
+            }
+        }
+
+        function redoDraw() {
+            if (redoHistory.length > 0) {
+                const stateToRestore = redoHistory.pop();
+                drawHistory.push(stateToRestore);
+                
+                const img = new Image();
+                img.onload = function() {
+                    drawCtx.clearRect(0, 0, drawCtx.canvas.width, drawCtx.canvas.height);
+                    drawCtx.drawImage(img, 0, 0);
+                };
+                img.src = stateToRestore;
+            }
+        }
+
+        // --- LES RACCOURCIS CLAVIER ---
+        document.addEventListener('keydown', function(e) {
+            // Uniquement si on est en train de dessiner
+            if (document.getElementById('photoToolbarDraw').style.display === 'flex') {
+                if (e.ctrlKey && e.key.toLowerCase() === 'z') {
+                    e.preventDefault(); undoDraw();
+                }
+                if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+                    e.preventDefault(); redoDraw();
+                }
+            }
+        });
+
+        // ==========================================
+        // ASTUCE PC : COLLER UNE IMAGE DEPUIS LE PRESSE-PAPIER (CTRL+V)
+        // ==========================================
+        document.addEventListener('paste', function(e) {
+            if (currentView !== 'audit') return;
+
+            const items = (e.clipboardData || window.clipboardData).items;
+            for (let index in items) {
+                const item = items[index];
+                if (item.kind === 'file' && item.type.startsWith('image/')) {
+                    const activeEl = document.activeElement;
+                    const targetCard = activeEl ? activeEl.closest('.criterion-card') : null;
+                    
+                    if (!targetCard) {
+                        showToast("Cliquez dans la zone 'Observations' d'un critère avant de coller !");
+                        return;
+                    }
+
+                    const file = item.getAsFile();
+                    const fakeInput = {
+                        files: [file],
+                        value: '',
+                        closest: function(selector) {
+                            if (selector === '.criterion-card') return targetCard;
+                            if (selector === '.photo-btn') return targetCard.querySelector('.photo-btn');
+                            return null;
+                        }
+                    };
+                    
+                    handlePhoto(fakeInput);
+                    e.preventDefault(); 
+                }
+            }
+        });
+
+        // ==========================================
+        // ASTUCE PC : GLISSER-DÉPOSER UNE IMAGE (DRAG & DROP)
+        // ==========================================
+        document.addEventListener('dragover', function(e) { e.preventDefault(); });
+        
+        document.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if (currentView !== 'audit') return;
+
+            const targetCard = e.target.closest('.criterion-card');
+            
+            if (!targetCard) {
+                showToast("Glissez l'image directement sur l'encadré d'un critère !");
+                return;
+            }
+
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0 && files[0].type.startsWith('image/')) {
+                const fakeInput = {
+                    files: [files[0]],
+                    value: '',
+                    closest: function(selector) {
+                        if (selector === '.criterion-card') return targetCard;
+                        if (selector === '.photo-btn') return targetCard.querySelector('.photo-btn');
+                        return null;
+                    }
+                };
+                handlePhoto(fakeInput);
+                showToast("Photo importée avec succès !");
+            }
+        });
+        // ==========================================
+        // LE CONSTRUCTEUR DE GRILLES (GRID BUILDER)
+        // ==========================================
+        let editingGridId = null;
+
+        // 1. Initialiser une grille vierge
+        function startGridBuilder() {
+            editingGridId = 'ref_' + Date.now();
+            switchView('grid-builder');
+            // On lance l'interface avec un nom par défaut et aucune section
+            renderGridBuilderUI("Nouvelle Grille d'Évaluation", []);
+        }
+
+        // 2. Éditer une grille existante
+        function editGrid(id) {
+
+            const transaction = db.transaction(['referentiels'], 'readonly');
+            transaction.objectStore('referentiels').get(id).onsuccess = function(e) {
+                const grid = e.target.result;
+                if (grid) {
+                    editingGridId = grid.id;
+                    switchView('grid-builder');
+                    renderGridBuilderUI(grid.name, grid.sections);
+                }
+            };
+        }
+
+        // 3. Dessiner l'interface principale de l'éditeur
+// 3. Dessiner l'interface principale de l'éditeur
+        let builderAvailableTags = new Set(); // Stocke tous les tags de la grille
+
+        function renderGridBuilderUI(name, sections) {
+            const container = document.getElementById('app-container');
+            
+            // Extraction de tous les tags existants pour préparer la liste déroulante
+            builderAvailableTags.clear();
+            if(sections) {
+                sections.forEach(sec => {
+                    if(sec.subSections) {
+                        sec.subSections.forEach(sub => {
+                            if(sub.items) {
+                                sub.items.forEach(crit => {
+                                    if(crit.tags && Array.isArray(crit.tags)) {
+                                        crit.tags.forEach(t => builderAvailableTags.add(t));
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Génération de la liste déroulante (datalist) invisible
+            let datalistHTML = `<datalist id="global-tags">`;
+            builderAvailableTags.forEach(t => { datalistHTML += `<option value="${t}">`; });
+            datalistHTML += `</datalist>`;
+            
+            let html = `
+                ${datalistHTML}
+                <div class="dashboard-container" style="padding-bottom: 100px;">
+                    <div class="dashboard-header" style="flex-direction: column; align-items: flex-start; gap: 16px;">
+                        <button class="card-action-btn" onclick="switchView('grid-manager')" style="width: fit-content; padding: 6px 16px;">
+                            <i class="fa-solid fa-arrow-left"></i> Retour aux grilles
+                        </button>
+                        <div style="width: 100%;">
+                            <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Nom du Référentiel</label>
+                            <input type="text" id="builderGridName" class="search-input" style="border: 2px solid var(--primary); font-weight: bold; font-size: 1.1rem; height: 50px;" value="${name}">
+                        </div>
+                    </div>
+                    
+                    <div id="builder-content" style="display: flex; flex-direction: column; gap: 24px; margin-top: 16px;">
+                        </div>
+                    
+                    <button class="new-audit-btn" style="width: 100%; justify-content: center; margin-top: 24px; background: var(--background); color: var(--text-main); border: 2px dashed var(--neutral); height: 50px;" onclick="addBuilderSection()">
+                        <i class="fa-solid fa-plus"></i> Ajouter une Grande Partie
+                    </button>
+                </div>
+                
+                <div style="position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 16px; border-top: 1px solid var(--border); z-index: var(--z-header); display: flex; gap: 12px; box-shadow: 0 -4px 10px rgba(0,0,0,0.05);">
+                    <button class="new-audit-btn" style="flex: 1; background: var(--success); justify-content: center; height: 50px; font-size: 1.1rem;" onclick="saveGridBuilder()">
+                        <i class="fa-solid fa-floppy-disk"></i> Enregistrer la grille
+                    </button>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            // Restauration de la structure si on édite une grille existante
+            if(sections && sections.length > 0) {
+                sections.forEach(sec => {
+                    const secNode = addBuilderSection(sec.majorSectionName);
+                    if(sec.subSections) {
+                        sec.subSections.forEach(sub => {
+                            const subNode = addBuilderSubSection(secNode.querySelector('.sub-sections-container'), sub.subSectionName);
+                            if(sub.items) {
+                                sub.items.forEach(crit => {
+                                    addBuilderCriterion(subNode.querySelector('.criteria-container'), crit);
+                                });
+                            }
+                        });
+                    }
+                });
+            } else {
+                addBuilderSection();
+            }
+        }
+
+
+        // ==========================================
+        // MOTEUR DE TAGS DYNAMIQUES
+        // ==========================================
+        function handleTagInputKeyPress(e, inputElement) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Empêche de valider d'autres choses par erreur
+                addTagToCriterion(inputElement.nextElementSibling); // Simule le clic sur le bouton +
+            }
+        }
+
+        function addTagToCriterion(btn) {
+            const input = btn.previousElementSibling;
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
+            
+            const container = input.closest('div').previousElementSibling; // Cible la zone des puces
+            
+            // Vérifie si le tag n'a pas déjà été ajouté sur CE critère
+            const existing = Array.from(container.querySelectorAll('.crit-tag')).some(chip => chip.getAttribute('data-tag') === val);
+            if (existing) {
+                input.value = ''; return;
+            }
+
+            // Crée la puce visuelle avec son bouton de suppression
+            const chip = document.createElement('span');
+            chip.className = 'crit-tag';
+            chip.setAttribute('data-tag', val);
+            chip.innerHTML = `${val} <i class="fa-solid fa-xmark" style="cursor:pointer; margin-left:4px;" onclick="this.parentElement.remove()"></i>`;
+            container.appendChild(chip);
+
+            // Ajoute le tag à la liste déroulante globale s'il est nouveau !
+            if (!builderAvailableTags.has(val)) {
+                builderAvailableTags.add(val);
+                const datalist = document.getElementById('global-tags');
+                if (datalist) {
+                    const option = document.createElement('option');
+                    option.value = val;
+                    datalist.appendChild(option);
+                }
+            }
+            input.value = ''; // Vide le champ
+        }
+        // ==========================================
+        // SOUS-FONCTIONS DE CRÉATION D'ÉLÉMENTS (DOM)
+        // ==========================================
+
+        // ==========================================
+        // OUTILS DE L'ÉDITEUR (Accordéon et Déplacement)
+        // ==========================================
+        
+        function toggleBuilderSection(icon) {
+            const container = icon.closest('.builder-section, .builder-subsection');
+            if(container) container.classList.toggle('collapsed');
+        }
+
+        function moveBuilderItemUp(btn, className) {
+            const item = btn.closest(className);
+            const prev = item.previousElementSibling;
+            if (prev) {
+                // Insère l'élément actuel juste AVANT l'élément précédent
+                item.parentNode.insertBefore(item, prev);
+            }
+        }
+
+        function moveBuilderItemDown(btn, className) {
+            const item = btn.closest(className);
+            const next = item.nextElementSibling;
+            if (next) {
+                // Insère l'élément suivant juste AVANT l'élément actuel (ce qui fait descendre l'actuel)
+                item.parentNode.insertBefore(next, item);
+            }
+        }
+// Ajouter une Grande Partie
+        function addBuilderSection(title = "") {
+            const container = document.getElementById('builder-content');
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'builder-section audit-summary-card';
+            sectionDiv.style.borderLeft = "4px solid var(--primary)";
+            sectionDiv.style.padding = "16px";
+            
+            sectionDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px;">
+                    <i class="fa-solid fa-chevron-down builder-toggle-icon" onclick="toggleBuilderSection(this)"></i>
+                    <input type="text" class="search-input builder-section-title" placeholder="Titre de la Grande Partie" value="${title}" style="border: 1px solid var(--border); flex: 1; font-weight: 800; color: var(--primary); text-transform: uppercase;">
+                    <div style="display: flex; gap: 4px;">
+                        <button onclick="moveBuilderItemUp(this, '.builder-section')" style="background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveBuilderItemDown(this, '.builder-section')" style="background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="if(confirm('Supprimer cette partie et tout ce qu\\'elle contient ?')) this.closest('.builder-section').remove()" style="background: none; border: none; color: var(--danger); padding: 4px 8px; cursor: pointer; font-size: 1.1rem;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="sub-sections-container" style="display: flex; flex-direction: column; gap: 16px; padding-left: 12px; border-left: 2px solid var(--border); margin-bottom: 12px;"></div>
+                <button class="card-action-btn" onclick="addBuilderSubSection(this.previousElementSibling)" style="width: fit-content; font-size: 0.85rem; margin-top: 8px;">
+                    <i class="fa-solid fa-plus"></i> Ajouter une Sous-partie
+                </button>
+            `;
+            container.appendChild(sectionDiv);
+            return sectionDiv;
+        }
+
+        // Ajouter une Sous-partie
+        function addBuilderSubSection(container, title = "") {
+            const subDiv = document.createElement('div');
+            subDiv.className = 'builder-subsection';
+            
+            subDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
+                    <i class="fa-solid fa-chevron-down builder-toggle-icon" onclick="toggleBuilderSection(this)" style="color: var(--text-muted); font-size: 1rem;"></i>
+                    <input type="text" class="search-input builder-subsection-title" placeholder="Titre Sous-partie" value="${title}" style="border: 1px solid var(--border); flex: 1; background: var(--background); font-weight: 700;">
+                    <div style="display: flex; gap: 4px;">
+                        <button onclick="moveBuilderItemUp(this, '.builder-subsection')" style="background: white; border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveBuilderItemDown(this, '.builder-subsection')" style="background: white; border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="if(confirm('Supprimer cette sous-partie ?')) this.closest('.builder-subsection').remove()" style="background: none; border: none; color: var(--danger); padding: 4px 8px; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="criteria-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;"></div>
+                <button class="card-action-btn" onclick="addBuilderCriterion(this.previousElementSibling)" style="width: fit-content; font-size: 0.8rem; background: var(--primary-light); color: var(--primary); border: none;">
+                    <i class="fa-solid fa-plus"></i> Ajouter un Critère
+                </button>
+            `;
+            container.appendChild(subDiv);
+            return subDiv;
+        }
+
+// Ajouter un Critère avec Consignes et Tags
+        function addBuilderCriterion(container, critData = null) {
+            const critDiv = document.createElement('div');
+            critDiv.className = 'builder-criterion audit-summary-card';
+            critDiv.style.padding = "12px";
+            critDiv.style.background = "white";
+            critDiv.style.boxShadow = "0 1px 3px rgba(0,0,0,0.1)";
+            
+            // Logique de numérotation séquentielle
+            let nextId = 1;
+            document.querySelectorAll('.crit-id').forEach(input => {
+                let val = parseInt(input.value, 10);
+                if (!isNaN(val) && val >= nextId) nextId = val + 1;
+            });
+            
+            const id = critData ? critData.id : nextId.toString();
+            const title = critData ? critData.title.replace(/"/g, '&quot;') : "";
+            const help = critData ? critData.help.replace(/"/g, '&quot;') : "";
+            const coef = critData ? critData.coef : "3";
+            const type = critData ? critData.type : "binary_nc";
+            const tags = (critData && critData.tags) ? critData.tags.join(', ') : "";
+
+            let tagsChipsHTML = '';
+                if(critData && Array.isArray(critData.tags)) {
+                    critData.tags.forEach(tag => {
+                        if(tag.trim() !== "") {
+                            tagsChipsHTML += `<span class="crit-tag" data-tag="${tag}">${tag} <i class="fa-solid fa-xmark" style="cursor:pointer; margin-left:4px;" onclick="this.parentElement.remove()"></i></span>`;
+                        }
+                    });
+                }
+
+            critDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; align-items: center;">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: white; background: var(--primary); padding: 4px 8px; border-radius: 4px;">
+                        ID <input type="text" class="crit-id" value="${id}" style="width: 40px; border:none; background:transparent; color:white; font-weight:bold; outline:none;">
+                    </span>
+                    <div style="display: flex; gap: 4px;">
+                        <button onclick="moveBuilderItemUp(this, '.builder-criterion')" title="Monter" style="background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button onclick="moveBuilderItemDown(this, '.builder-criterion')" title="Descendre" style="background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="if(confirm('Supprimer ce critère ?')) this.closest('.builder-criterion').remove()" title="Supprimer" style="background: none; border: none; color: var(--danger); padding: 4px 8px; cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <textarea class="observation-area crit-title" placeholder="Énoncé du critère ou question d'évaluation..." style="min-height: 50px; font-weight: 600; margin-bottom: 8px;">${title}</textarea>
+                
+                <textarea class="observation-area crit-help" placeholder="Consignes d'audit (Règles, tolérances, éléments à vérifier absolument...)" style="min-height: 70px; margin-bottom: 12px; font-size: 0.85rem; border-color: var(--warning); background: #FFFBEB;">${help}</textarea>
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 12px;">
+                    <div>
+                        <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Type de notation</label>
+                        <select class="search-input crit-type" style="border: 1px solid var(--border); padding: 0 8px; height: 36px; font-size: 0.85rem;">
+                            <option value="binary_strict" ${type === 'binary_strict' ? 'selected' : ''}>Oui / Non</option>
+                            <option value="binary_nc" ${type === 'binary_nc' ? 'selected' : ''}>Oui / Non / NC</option>
+                            <option value="qualitative_strict" ${type === 'qualitative_strict' ? 'selected' : ''}>4 Niveaux (Très sat. à Très ins.)</option>
+                            <option value="qualitative_nc" ${type === 'qualitative_nc' ? 'selected' : ''}>4 Niveaux + NC</option>
+                            <option value="bonus" ${type === 'bonus' ? 'selected' : ''}>Bonus / NC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Coef.</label>
+                        <input type="number" class="search-input crit-coef" value="${coef}" style="border: 1px solid var(--border); padding: 0 8px; height: 36px; font-size: 0.9rem; text-align: center;">
+                    </div>
+                </div>
+                
+                <div>
+                    <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;"><i class="fa-solid fa-tags"></i> Tags d'évaluation</label>
+                    <div class="selected-tags-container" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 24px;">
+                        ${tagsChipsHTML}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" class="search-input tag-input" list="global-tags" placeholder="Chercher ou créer un tag..." style="border: 1px solid var(--border); height: 36px; font-size: 0.85rem; flex: 1;" onkeypress="handleTagInputKeyPress(event, this)">
+                        <button type="button" onclick="addTagToCriterion(this)" style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--border); border-radius: 4px; padding: 0 16px; cursor: pointer; font-weight: bold;"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(critDiv);
+        }
+
+        // ==========================================
+        // 4. MOTEUR DE COMPILATION ET SAUVEGARDE
+        // ==========================================
+        function saveGridBuilder() {
+            const gridName = document.getElementById('builderGridName').value.trim();
+            if(!gridName) { alert("Veuillez donner un nom à votre référentiel."); return; }
+            
+            const newSections = [];
+            
+            // On parcourt le DOM pour reconstruire le fichier JSON
+            document.querySelectorAll('.builder-section').forEach(secNode => {
+                const secTitle = secNode.querySelector('.builder-section-title').value.trim();
+                if(!secTitle) return; // Sécurité : on ignore les sections laissées vides
+                
+                const subSections = [];
+                secNode.querySelectorAll('.builder-subsection').forEach(subNode => {
+                    const subTitle = subNode.querySelector('.builder-subsection-title').value.trim();
+                    if(!subTitle) return;
+                    
+                    const items = [];
+                    subNode.querySelectorAll('.builder-criterion').forEach(critNode => {
+                        const critTitle = critNode.querySelector('.crit-title').value.trim();
+                        if(!critTitle) return;
+                        
+                    // Extraction intelligente des tags depuis les puces visuelles
+                        const tagsArray = [];
+                        critNode.querySelectorAll('.selected-tags-container .crit-tag').forEach(chip => {
+                            tagsArray.push(chip.getAttribute('data-tag'));
+                        });
+                        
+                        items.push({
+                            id: critNode.querySelector('.crit-id').value.trim(),
+                            title: critTitle,
+                            help: critNode.querySelector('.crit-help').value.trim(),
+                            type: critNode.querySelector('.crit-type').value,
+                            coef: parseInt(critNode.querySelector('.crit-coef').value) || 1,
+                            tags: tagsArray // Les tags sont ainsi proprement intégrés au JSON final !
+                        });
+                    });
+                    
+                    subSections.push({
+                        subSectionName: subTitle,
+                        items: items
+                    });
+                });
+                
+                newSections.push({
+                    majorSectionName: secTitle,
+                    subSections: subSections
+                });
+            });
+            
+            // Assemblage final de l'objet
+            const gridData = {
+                id: editingGridId,
+                name: gridName,
+                version: new Date().toLocaleDateString('fr-FR'), // Versionnement basé sur la date du jour
+                isDeletable: true,
+                sections: newSections
+            };
+            
+            // Envoi dans la base de données locale
+            const transaction = db.transaction(['referentiels'], 'readwrite');
+            transaction.objectStore('referentiels').put(gridData).onsuccess = function() {
+                showToast("Référentiel enregistré avec succès !");
+                switchView('grid-manager');
+            };
+        }
+        // ==========================================
+        // MOTEUR DE ZOOM (PINCH & WHEEL) SUR PHOTOS
+        // ==========================================
+        let currentZoom = 1;
+        let initialPinchDist = null;
+
+        function applyZoom() {
+            const wrapper = document.getElementById('photoZoomWrapper');
+            if(wrapper) wrapper.style.transform = `scale(${currentZoom})`;
+        }
+        // PC : Roulette de la souris
+        document.getElementById('photoModal').addEventListener('wheel', (e) => {
+            if (document.getElementById('photoModal').classList.contains('active')) {
+                e.preventDefault();
+                currentZoom += e.deltaY < 0 ? 0.1 : -0.1;
+                currentZoom = Math.min(Math.max(1, currentZoom), 4); // Limite le zoom entre x1 et x4
+                applyZoom();
+            }
+        }, {passive: false});
+
+        // Mobile : Pose de 2 doigts
+        document.getElementById('photoModal').addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                // Calcule la distance de départ entre les deux doigts (Pythagore)
+                initialPinchDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+            }
+        }, {passive: false});
+
+        // Mobile : Écartement des doigts
+        document.getElementById('photoModal').addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2 && initialPinchDist) {
+                e.preventDefault();
+                const newDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                // Le multiplicateur (0.01) gère la vitesse/sensibilité du zoom
+                currentZoom += (newDist - initialPinchDist) * 0.01; 
+                currentZoom = Math.min(Math.max(1, currentZoom), 4);
+                applyZoom();
+                initialPinchDist = newDist;
+            }
+        }, {passive: false});
+
+        // Mobile : Relâchement
+        document.getElementById('photoModal').addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) initialPinchDist = null;
+        });
+        // Initialisation globale
+        loadProfile();
+        initDB(); 
+
+    </script>
+    <div class="modal-overlay" id="profileModal" style="z-index: var(--z-modal-high);">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fa-solid fa-user-shield"></i> Profil Auditeur</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <label style="font-size: 0.9rem; font-weight: 600;">Prénom</label>
+                <input type="text" id="profileFirstName" class="search-input" style="border: 1px solid var(--border);" placeholder="Ex: Karim">
+                <label style="font-size: 0.9rem; font-weight: 600;">Nom</label>
+                <input type="text" id="profileLastName" class="search-input" style="border: 1px solid var(--border);" placeholder="Ex: SADHA">
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="modal-close" style="background: var(--neutral); flex: 1;" onclick="closeProfileModal()">Annuler</button>
+                <button class="modal-close" style="background: var(--success); flex: 1;" onclick="saveProfile()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="newAuditModal" style="z-index: var(--z-modal-high);">
+        <div class="modal-content">
+            <h3 class="modal-title"><i class="fa-solid fa-folder-plus"></i> Nouveau Dossier</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <label style="font-size: 0.9rem; font-weight: 600;">Établissement audité *</label>
+                <input type="text" id="newAuditName" class="search-input" style="border: 1px solid var(--border);" placeholder="Nom ou raison sociale">
+                
+                <label style="font-size: 0.9rem; font-weight: 600;">Auditeur responsable</label>
+                <input type="text" id="newAuditAuditor" class="search-input" style="border: 1px solid var(--border); background: var(--background); color: var(--text-muted);" readonly>
+                
+                <label style="font-size: 0.9rem; font-weight: 600;">Grille d'évaluation</label>
+                <select id="newAuditGrid" class="search-input" style="border: 1px solid var(--border); background: white;">
+                    <option value="Destination d'Excellence - Lieu de visite">Destination d'Excellence - Lieu de visite</option>
+                </select>
+
+                <label style="font-size: 0.9rem; font-weight: 600;">Photo de couverture (Optionnelle)</label>
+                <input type="file" id="newAuditCover" accept="image/*" class="search-input" style="border: 1px solid var(--border); padding: 8px;">
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="modal-close" style="background: var(--neutral); flex: 1;" onclick="closeNewAuditModal()">Annuler</button>
+                <button class="modal-close" style="background: var(--primary); flex: 1;" onclick="submitNewAudit()">Créer l'audit</button>
+            </div>
+        </div>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+</body>
+</html>
